@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#0d0b12" name="theme-color"/>
+<title>mrz 2.0 — universo de jogos</title>
+<style>
+:root{--bg:#0b0a0f;--panel:#15131d;--panel2:#1d1928;--purple:#9b6cff;--purple2:#7445d6;--text:#f5f2fb;--muted:#aaa2b8;--line:#2b2538;--green:#77e0ad}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#30204a 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}button{font:inherit;cursor:pointer;border:0}.top{position:sticky;top:0;z-index:10;background:#0d0b12eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:27px;font-weight:900;letter-spacing:-2px;color:white;text-decoration:none}.brand span{color:var(--purple)}.links{display:flex;gap:7px;flex-wrap:wrap}.links button{background:transparent;color:var(--muted);padding:9px 13px;border-radius:10px}.links button.active,.links button:hover{background:#2a203a;color:white}.coins{white-space:nowrap;background:#241d31;border:1px solid #44345e;border-radius:30px;padding:8px 12px;font-weight:700;color:#f4d77b}.wrap{max-width:1120px;margin:auto;padding:34px 22px 70px}.page{display:none}.page.active{display:block}.hero{padding:58px 0 45px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{color:#c5a8ff;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(46px,8vw,78px);line-height:.98;letter-spacing:-5px;margin:14px 0}.hero h1 span{color:var(--purple)}.hero p{max-width:540px;color:var(--muted);font-size:17px;line-height:1.7}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--purple2));color:white;font-weight:800;box-shadow:0 8px 26px #7445d633}.btn.secondary{background:var(--panel2);border:1px solid var(--line);box-shadow:none}.hero-art{min-height:260px;border:1px solid #493467;border-radius:26px;background:linear-gradient(145deg,#241a35,#111019);display:grid;place-items:center;position:relative;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #8c5be755;border-radius:35%;transform:rotate(35deg)}.hero-art:after{width:135px;height:135px;transform:rotate(65deg)}.pixel{z-index:1;width:86px;height:86px;background:#b78bff;border:9px solid #e8d9ff;box-shadow:16px 15px 0 #6b42b0;position:relative;border-radius:18px;transform:rotate(-8deg)}.pixel:before,.pixel:after{content:"";position:absolute;background:#21172e;width:10px;height:15px;top:22px}.pixel:before{left:18px}.pixel:after{right:18px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:25px 0 18px}.section-head h2{margin:0;font-size:28px;letter-spacing:-1px}.section-head p{margin:6px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:20px}.game-card{min-height:210px;display:flex;flex-direction:column;justify-content:space-between}.game-icon{font-size:36px}.card h3{margin:12px 0 6px;font-size:21px}.card p{color:var(--muted);line-height:1.55;margin:0 0 15px}.muted{color:var(--muted)}.tag{display:inline-block;font-size:11px;font-weight:800;color:#d5bdff;background:#302344;padding:5px 9px;border-radius:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}.game-area{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px}.canvas-wrap{background:#100e17;border:1px solid #403050;border-radius:16px;padding:12px;text-align:center}canvas{width:100%;max-width:560px;display:block;margin:auto;background:linear-gradient(#211936,#151323);border-radius:12px;touch-action:manipulation}.game-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}.stat{background:#211b2c;padding:12px;border-radius:12px;margin:9px 0}.stat strong{display:block;font-size:22px}.wheel-layout{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center}.wheel{width:280px;height:280px;border-radius:50%;border:9px solid #403050;background:conic-gradient(#8b5cf6 0 45deg,#272039 45deg 90deg,#b58bff 90deg 135deg,#272039 135deg 180deg,#8b5cf6 180deg 225deg,#272039 225deg 270deg,#b58bff 270deg 315deg,#272039 315deg);display:grid;place-items:center;position:relative;box-shadow:0 0 35px #8b5cf633;transition:transform 3s cubic-bezier(.12,.72,.12,1)}.wheel:before{content:"";position:absolute;top:-17px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:25px solid #f4d77b}.wheel span{background:#17121f;border:2px solid #c7a8ff;border-radius:50%;width:85px;height:85px;display:grid;place-items:center;font-weight:900}.rarity-common{color:#c5c5d0}.rarity-rare{color:#6ebaff}.rarity-legendary{color:#f2c46d}.rarity-epic{color:#d58cff}.skin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.skin{background:#1c1826;border:1px solid var(--line);border-radius:15px;padding:14px;text-align:center}.skin .avatar{height:72px;display:grid;place-items:center;font-size:39px;background:radial-gradient(circle at 35% 25%,#ffffff55,var(--skin-bg,#7650b8) 65%,#292039);border:1px solid #ffffff35;border-radius:14px;margin-bottom:10px;box-shadow:inset 0 1px 10px #ffffff22,0 5px 15px #0005;text-shadow:0 2px 5px #0008}.skin p{font-size:12px;color:var(--muted);margin:5px 0}.skin button{margin-top:8px;width:100%;padding:9px;border-radius:9px;background:#39265a;color:white;font-weight:700}.skin.owned{border-color:#5a4677}.notice{padding:12px 14px;background:#211b2c;border-radius:12px;color:#d6c7ed;margin:12px 0}.footer{border-top:1px solid var(--line);padding:25px 22px;text-align:center;color:var(--muted)}a{color:#c8aaff}.social{display:flex;gap:12px;flex-wrap:wrap}.social a{display:inline-block;padding:12px 16px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:700}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#302344;border:1px solid #7455a2;color:white;padding:12px 18px;border-radius:12px;display:none;z-index:20;box-shadow:0 10px 30px #0008}
+@media(max-width:760px){.nav{flex-wrap:wrap}.links{order:3;width:100%;overflow:auto;flex-wrap:nowrap}.links button{white-space:nowrap}.hero{grid-template-columns:1fr;padding-top:35px}.hero-art{min-height:190px}.game-area,.wheel-layout{grid-template-columns:1fr}.wheel{margin:10px auto}.grid{grid-template-columns:1fr}.skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{letter-spacing:-3px}}
+
+.drive-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;touch-action:none}.drive-controls button{padding:14px 5px;border-radius:12px;background:#332348;color:#fff;font-weight:900;border:1px solid #65458b;user-select:none;touch-action:none}.drive-controls button:active{background:#7950b5;transform:scale(.97)}
+@media(max-width:520px){.drive-controls button{font-size:12px;padding:14px 2px}.game-area{grid-template-columns:1fr}.game-area aside{order:2}}
+
+.top .links button{flex:1}.card,.panel{background:linear-gradient(160deg,#1d1830,#121019);border:1px solid #3a2d58;border-radius:22px;box-shadow:0 12px 34px #0006}
+.game-card{transition:.2s}.game-card:hover{transform:translateY(-4px);border-color:#9b6cff}.btn:active{transform:scale(.96)}
+.page.active{animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}.tabs button{padding:12px 2px;border-radius:14px;background:#1d1928;color:#aaa2b8;font-weight:800;font-size:13px}.tabs button.on{background:linear-gradient(135deg,#9b6cff,#6b35d6);color:#fff}
+.gp{display:none}.gp.on{display:block}.game-area{grid-template-columns:1fr!important}
+canvas{width:100%!important;height:auto!important;border-radius:16px;touch-action:none}#carCanvas,#motoCanvas{max-width:460px}
+.drive-controls button{padding:20px 2px!important;-webkit-user-select:none}
+.wheel-layout{grid-template-columns:1fr!important;text-align:center}
+.wheelbox{position:relative;width:280px;margin:auto}.wheelbox:before{content:"▼";position:absolute;top:-14px;left:0;right:0;z-index:2;color:#ffd65b;font-size:30px;text-shadow:0 2px 6px #000}
+#wheel{width:280px!important;height:280px!important;border-radius:50%;border:8px solid #ffd65b;background:conic-gradient(#6b35d6 0 45deg,#2d2148 0 90deg,#8b5cf6 0 135deg,#35285a 0 180deg,#a855f7 0 225deg,#2d2148 0 270deg,#d9a226 0 315deg,#c23b8f 0)!important;position:relative;transition:transform 3s cubic-bezier(.15,.8,.15,1);box-shadow:0 0 40px #9b6cff66;margin:0 auto 16px!important}
+#wheel i{position:absolute;left:50%;top:50%;font:800 13px system-ui;color:#fff;font-style:normal;white-space:nowrap}
+@media(max-width:760px){.links{position:fixed!important;bottom:0;left:0;right:0;width:auto!important;background:#110e19;border-top:1px solid #3a2d58;padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:2px;z-index:20;display:flex}.links button{font-size:13px;padding:10px 2px}.top{backdrop-filter:none}body{padding-bottom:80px}.panel{padding:14px}.toast{bottom:90px!important}}
+#wheel:before,#wheel:after{display:none!important}.wheelbox{padding-top:4px}#carCanvas,#motoCanvas{max-height:52vh;width:auto!important;max-width:100%!important}
+canvas{scroll-margin-top:80px}
+</style>
+<style>#home{max-width:760px;margin:auto;padding:16px}
+.hero2{position:relative;overflow:hidden;text-align:center;padding:54px 18px 90px;border-radius:28px;background:linear-gradient(#07050d,#1c0b3a 65%,#4a1775);border:1px solid #7c4dff88;box-shadow:0 0 44px #7c4dff55;color:#fff}
+.hero2>*:not(.sun):not(.grid3d){position:relative;z-index:1}.hero2 h1{font-size:96px;line-height:1;margin:0;letter-spacing:-6px;text-shadow:0 0 14px #b78cff,0 0 44px #7c3aed}.hero2 h1 span{color:#b78cff}
+.slog{font-weight:900;letter-spacing:3px;font-size:13px;color:#d9c6ff}.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.yt{text-decoration:none;background:#0008!important;border:1px solid #fff6;color:#fff}
+.sun{position:absolute;width:220px;height:220px;border-radius:50%;left:calc(50% - 110px);bottom:-105px;background:linear-gradient(#ff7ad9,#7c3aed);opacity:.55}
+.grid3d{position:absolute;left:-50%;right:-50%;bottom:0;height:80px;background:repeating-linear-gradient(90deg,#b78cff66 0 1px,transparent 1px 40px),repeating-linear-gradient(#b78cff66 0 1px,transparent 1px 16px);transform:perspective(120px) rotateX(35deg);transform-origin:bottom}
+.h2h{margin:32px 0 14px}.g4{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g4 button{text-align:left;padding:16px;border-radius:20px;border:1px solid #3a2d58;background:linear-gradient(160deg,#241a3d,#110e19);color:#fff;display:grid;gap:4px}.g4 i{font-size:32px;font-style:normal}.g4 small{color:#aaa2b8}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid #7c4dff}.tl li{position:relative;margin-bottom:14px;padding:14px;border-radius:18px;background:#15111f;border:1px solid #2f2547;color:#fff}.tl li:before{content:"";position:absolute;left:-30px;top:18px;width:14px;height:14px;border-radius:50%;background:#b78cff;box-shadow:0 0 12px #b78cff}.tl p{margin:6px 0 0;color:#c8bddb}.fim{text-align:center;font-weight:800;color:#b78cff}</style><style>
+.garage-hero{padding:22px;border:1px solid #45336b;border-radius:22px;background:radial-gradient(ellipse at 80% 0%,#6435a7 0,transparent 42%),linear-gradient(135deg,#171323,#090b14 72%);margin-bottom:16px}
+.garage-hero h2{font-size:clamp(26px,5vw,38px);margin:5px 0}.garage-hero p{color:#c5bdd5;max-width:650px}
+.garage-switch{display:flex;gap:9px;margin-top:18px}.garage-switch button{flex:1;border:1px solid #51416e;border-radius:12px;background:#171522;color:#ddd;padding:13px;font-weight:900}.garage-switch button.on{background:linear-gradient(135deg,#8b5cf6,#5b2ca5);color:white;border-color:#b99bff;box-shadow:0 0 22px #8b5cf655}
+.garage-stage{overflow:hidden;border:1px solid #42315f;border-radius:20px;background:radial-gradient(ellipse at 50% 90%,#37205c 0,transparent 50%),linear-gradient(180deg,#151b2b,#080a12);box-shadow:0 16px 45px #0008;margin-bottom:22px}
+.garage-stage-top{display:flex;justify-content:space-between;gap:10px;padding:13px 16px;color:#c9b7f6;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.garage-preview{height:250px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(ellipse at 50% 75%,#8861b844,transparent 50%),repeating-linear-gradient(115deg,transparent 0 48px,#ffffff06 49px 50px)}
+.garage-preview:after{content:"";position:absolute;bottom:22px;width:70%;height:22px;border-radius:50%;background:#0009;filter:blur(13px)}
+.garage-preview img{position:relative;z-index:1;width:min(88%,480px);height:230px;object-fit:contain;filter:drop-shadow(0 18px 15px #000b)}
+.garage-loading{color:#bcb2d0;font-size:13px;padding:24px;text-align:center}
+.garage-selected{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;background:#0b0d16;border-top:1px solid #ffffff12}
+.garage-selected small{color:#a78bfa;font-size:10px;letter-spacing:1.4px;font-weight:900}.garage-selected h3{margin:4px 0;font-size:21px}.garage-selected p{margin:0;color:#aaa1ba;font-size:12px}
+.garage-list-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:22px 0 12px}.garage-list-head h3{margin:0}.garage-list-head p{margin:4px 0 0;color:#aaa1ba;font-size:12px}.garage-list-head>span{color:#c4aaff;font-size:12px;white-space:nowrap}
+.garage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.garage-card{min-width:0;overflow:hidden;border:1px solid #383047;border-radius:15px;background:linear-gradient(160deg,#1b1927,#10111a);padding:0;color:#fff;text-align:left;cursor:pointer}
+.garage-card.selected{border-color:#a78bfa;box-shadow:0 0 0 1px #a78bfa55,0 8px 25px #8b5cf622}
+.garage-card img{display:block;width:100%;height:112px;object-fit:contain;background:radial-gradient(ellipse at center,#56407877,#11121c 72%);padding:4px}
+.garage-card-info{padding:10px}.garage-card b{display:block;font-size:13px}.garage-card small{display:block;color:#aaa1ba;font-size:10px;margin-top:4px}.garage-status{display:inline-block;margin-top:8px;color:#c4aaff;font-size:10px;font-weight:900}
+.garage-pages{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 2px}.garage-pages span{color:#bdb2d2;font-size:12px}.garage-pages .btn{padding:9px 12px;font-size:12px}
+@media(min-width:700px){.garage-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.garage-preview{height:330px}.garage-preview img{height:300px}}
+@media(max-width:390px){.garage-selected{align-items:stretch;flex-direction:column}.garage-selected .btn{width:100%}.garage-preview{height:205px}.garage-preview img{height:190px}}
+</style>
+<style>
+.garage-preview{min-height:250px}
+.garage-preview canvas.garage-live{width:100%!important;height:250px!important;max-height:52vh}
+@media(min-width:700px){.garage-preview,.garage-preview canvas.garage-live{height:330px!important}}
+#carCanvas,#motoCanvas{image-rendering:auto}
+.drive-controls button{transition:transform .1s,background .15s}
+.drive-controls button:active{transform:scale(.94);background:#9b6cff!important}
+</style>
+<style>
+
+:root{--bg:#0b0a0f;--panel:#15131d;--panel2:#1d1928;--purple:#9b6cff;--purple2:#7445d6;--text:#f5f2fb;--muted:#aaa2b8;--line:#2b2538;--green:#77e0ad}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#30204a 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}button{font:inherit;cursor:pointer;border:0}.top{position:sticky;top:0;z-index:10;background:#0d0b12eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:27px;font-weight:900;letter-spacing:-2px;color:white;text-decoration:none}.brand span{color:var(--purple)}.links{display:flex;gap:7px;flex-wrap:wrap}.links button{background:transparent;color:var(--muted);padding:9px 13px;border-radius:10px}.links button.active,.links button:hover{background:#2a203a;color:white}.coins{white-space:nowrap;background:#241d31;border:1px solid #44345e;border-radius:30px;padding:8px 12px;font-weight:700;color:#f4d77b}.wrap{max-width:1120px;margin:auto;padding:34px 22px 70px}.page{display:none}.page.active{display:block}.hero{padding:58px 0 45px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{color:#c5a8ff;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(46px,8vw,78px);line-height:.98;letter-spacing:-5px;margin:14px 0}.hero h1 span{color:var(--purple)}.hero p{max-width:540px;color:var(--muted);font-size:17px;line-height:1.7}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--purple2));color:white;font-weight:800;box-shadow:0 8px 26px #7445d633}.btn.secondary{background:var(--panel2);border:1px solid var(--line);box-shadow:none}.hero-art{min-height:260px;border:1px solid #493467;border-radius:26px;background:linear-gradient(145deg,#241a35,#111019);display:grid;place-items:center;position:relative;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #8c5be755;border-radius:35%;transform:rotate(35deg)}.hero-art:after{width:135px;height:135px;transform:rotate(65deg)}.pixel{z-index:1;width:86px;height:86px;background:#b78bff;border:9px solid #e8d9ff;box-shadow:16px 15px 0 #6b42b0;position:relative;border-radius:18px;transform:rotate(-8deg)}.pixel:before,.pixel:after{content:"";position:absolute;background:#21172e;width:10px;height:15px;top:22px}.pixel:before{left:18px}.pixel:after{right:18px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:25px 0 18px}.section-head h2{margin:0;font-size:28px;letter-spacing:-1px}.section-head p{margin:6px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:20px}.game-card{min-height:210px;display:flex;flex-direction:column;justify-content:space-between}.game-icon{font-size:36px}.card h3{margin:12px 0 6px;font-size:21px}.card p{color:var(--muted);line-height:1.55;margin:0 0 15px}.muted{color:var(--muted)}.tag{display:inline-block;font-size:11px;font-weight:800;color:#d5bdff;background:#302344;padding:5px 9px;border-radius:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}.game-area{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px}.canvas-wrap{background:#100e17;border:1px solid #403050;border-radius:16px;padding:12px;text-align:center}canvas{width:100%;max-width:560px;display:block;margin:auto;background:linear-gradient(#211936,#151323);border-radius:12px;touch-action:manipulation}.game-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}.stat{background:#211b2c;padding:12px;border-radius:12px;margin:9px 0}.stat strong{display:block;font-size:22px}.wheel-layout{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center}.wheel{width:280px;height:280px;border-radius:50%;border:9px solid #403050;background:conic-gradient(#8b5cf6 0 45deg,#272039 45deg 90deg,#b58bff 90deg 135deg,#272039 135deg 180deg,#8b5cf6 180deg 225deg,#272039 225deg 270deg,#b58bff 270deg 315deg,#272039 315deg);display:grid;place-items:center;position:relative;box-shadow:0 0 35px #8b5cf633;transition:transform 3s cubic-bezier(.12,.72,.12,1)}.wheel:before{content:"";position:absolute;top:-17px;border-left:13px solid transparent;border-right:13px solid transparent;border-top:25px solid #f4d77b}.wheel span{background:#17121f;border:2px solid #c7a8ff;border-radius:50%;width:85px;height:85px;display:grid;place-items:center;font-weight:900}.rarity-common{color:#c5c5d0}.rarity-rare{color:#6ebaff}.rarity-legendary{color:#f2c46d}.rarity-epic{color:#d58cff}.skin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.skin{background:#1c1826;border:1px solid var(--line);border-radius:15px;padding:14px;text-align:center}.skin .avatar{height:72px;display:grid;place-items:center;font-size:39px;background:radial-gradient(circle at 35% 25%,#ffffff55,var(--skin-bg,#7650b8) 65%,#292039);border:1px solid #ffffff35;border-radius:14px;margin-bottom:10px;box-shadow:inset 0 1px 10px #ffffff22,0 5px 15px #0005;text-shadow:0 2px 5px #0008}.skin p{font-size:12px;color:var(--muted);margin:5px 0}.skin button{margin-top:8px;width:100%;padding:9px;border-radius:9px;background:#39265a;color:white;font-weight:700}.skin.owned{border-color:#5a4677}.notice{padding:12px 14px;background:#211b2c;border-radius:12px;color:#d6c7ed;margin:12px 0}.footer{border-top:1px solid var(--line);padding:25px 22px;text-align:center;color:var(--muted)}a{color:#c8aaff}.social{display:flex;gap:12px;flex-wrap:wrap}.social a{display:inline-block;padding:12px 16px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:700}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#302344;border:1px solid #7455a2;color:white;padding:12px 18px;border-radius:12px;display:none;z-index:20;box-shadow:0 10px 30px #0008}
+@media(max-width:760px){.nav{flex-wrap:wrap}.links{order:3;width:100%;overflow:auto;flex-wrap:nowrap}.links button{white-space:nowrap}.hero{grid-template-columns:1fr;padding-top:35px}.hero-art{min-height:190px}.game-area,.wheel-layout{grid-template-columns:1fr}.wheel{margin:10px auto}.grid{grid-template-columns:1fr}.skin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{letter-spacing:-3px}}
+
+.drive-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;touch-action:none}.drive-controls button{padding:14px 5px;border-radius:12px;background:#332348;color:#fff;font-weight:900;border:1px solid #65458b;user-select:none;touch-action:none}.drive-controls button:active{background:#7950b5;transform:scale(.97)}
+@media(max-width:520px){.drive-controls button{font-size:12px;padding:14px 2px}.game-area{grid-template-columns:1fr}.game-area aside{order:2}}
+
+.top .links button{flex:1}.card,.panel{background:linear-gradient(160deg,#1d1830,#121019);border:1px solid #3a2d58;border-radius:22px;box-shadow:0 12px 34px #0006}
+.game-card{transition:.2s}.game-card:hover{transform:translateY(-4px);border-color:#9b6cff}.btn:active{transform:scale(.96)}
+.page.active{animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}.tabs button{padding:12px 2px;border-radius:14px;background:#1d1928;color:#aaa2b8;font-weight:800;font-size:13px}.tabs button.on{background:linear-gradient(135deg,#9b6cff,#6b35d6);color:#fff}
+.gp{display:none}.gp.on{display:block}.game-area{grid-template-columns:1fr!important}
+canvas{width:100%!important;height:auto!important;border-radius:16px;touch-action:none}#carCanvas,#motoCanvas{max-width:460px}
+.drive-controls button{padding:20px 2px!important;-webkit-user-select:none}
+.wheel-layout{grid-template-columns:1fr!important;text-align:center}
+.wheelbox{position:relative;width:280px;margin:auto}.wheelbox:before{content:"▼";position:absolute;top:-14px;left:0;right:0;z-index:2;color:#ffd65b;font-size:30px;text-shadow:0 2px 6px #000}
+#wheel{width:280px!important;height:280px!important;border-radius:50%;border:8px solid #ffd65b;background:conic-gradient(#6b35d6 0 45deg,#2d2148 0 90deg,#8b5cf6 0 135deg,#35285a 0 180deg,#a855f7 0 225deg,#2d2148 0 270deg,#d9a226 0 315deg,#c23b8f 0)!important;position:relative;transition:transform 3s cubic-bezier(.15,.8,.15,1);box-shadow:0 0 40px #9b6cff66;margin:0 auto 16px!important}
+#wheel i{position:absolute;left:50%;top:50%;font:800 13px system-ui;color:#fff;font-style:normal;white-space:nowrap}
+@media(max-width:760px){.links{position:fixed!important;bottom:0;left:0;right:0;width:auto!important;background:#110e19;border-top:1px solid #3a2d58;padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:2px;z-index:20;display:flex}.links button{font-size:13px;padding:10px 2px}.top{backdrop-filter:none}body{padding-bottom:80px}.panel{padding:14px}.toast{bottom:90px!important}}
+#wheel:before,#wheel:after{display:none!important}.wheelbox{padding-top:4px}#carCanvas,#motoCanvas{max-height:52vh;width:auto!important;max-width:100%!important}
+canvas{scroll-margin-top:80px}
+
+
+#home{max-width:760px;margin:auto;padding:16px}
+.hero2{position:relative;overflow:hidden;text-align:center;padding:54px 18px 90px;border-radius:28px;background:linear-gradient(#07050d,#1c0b3a 65%,#4a1775);border:1px solid #7c4dff88;box-shadow:0 0 44px #7c4dff55;color:#fff}
+.hero2>*:not(.sun):not(.grid3d){position:relative;z-index:1}.hero2 h1{font-size:96px;line-height:1;margin:0;letter-spacing:-6px;text-shadow:0 0 14px #b78cff,0 0 44px #7c3aed}.hero2 h1 span{color:#b78cff}
+.slog{font-weight:900;letter-spacing:3px;font-size:13px;color:#d9c6ff}.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.yt{text-decoration:none;background:#0008!important;border:1px solid #fff6;color:#fff}
+.sun{position:absolute;width:220px;height:220px;border-radius:50%;left:calc(50% - 110px);bottom:-105px;background:linear-gradient(#ff7ad9,#7c3aed);opacity:.55}
+.grid3d{position:absolute;left:-50%;right:-50%;bottom:0;height:80px;background:repeating-linear-gradient(90deg,#b78cff66 0 1px,transparent 1px 40px),repeating-linear-gradient(#b78cff66 0 1px,transparent 1px 16px);transform:perspective(120px) rotateX(35deg);transform-origin:bottom}
+.h2h{margin:32px 0 14px}.g4{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g4 button{text-align:left;padding:16px;border-radius:20px;border:1px solid #3a2d58;background:linear-gradient(160deg,#241a3d,#110e19);color:#fff;display:grid;gap:4px}.g4 i{font-size:32px;font-style:normal}.g4 small{color:#aaa2b8}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid #7c4dff}.tl li{position:relative;margin-bottom:14px;padding:14px;border-radius:18px;background:#15111f;border:1px solid #2f2547;color:#fff}.tl li:before{content:"";position:absolute;left:-30px;top:18px;width:14px;height:14px;border-radius:50%;background:#b78cff;box-shadow:0 0 12px #b78cff}.tl p{margin:6px 0 0;color:#c8bddb}.fim{text-align:center;font-weight:800;color:#b78cff}
+
+
+.garage-hero{padding:22px;border:1px solid #45336b;border-radius:22px;background:radial-gradient(ellipse at 80% 0%,#6435a7 0,transparent 42%),linear-gradient(135deg,#171323,#090b14 72%);margin-bottom:16px}
+.garage-hero h2{font-size:clamp(26px,5vw,38px);margin:5px 0}.garage-hero p{color:#c5bdd5;max-width:650px}
+.garage-switch{display:flex;gap:9px;margin-top:18px}.garage-switch button{flex:1;border:1px solid #51416e;border-radius:12px;background:#171522;color:#ddd;padding:13px;font-weight:900}.garage-switch button.on{background:linear-gradient(135deg,#8b5cf6,#5b2ca5);color:white;border-color:#b99bff;box-shadow:0 0 22px #8b5cf655}
+.garage-stage{overflow:hidden;border:1px solid #42315f;border-radius:20px;background:radial-gradient(ellipse at 50% 90%,#37205c 0,transparent 50%),linear-gradient(180deg,#151b2b,#080a12);box-shadow:0 16px 45px #0008;margin-bottom:22px}
+.garage-stage-top{display:flex;justify-content:space-between;gap:10px;padding:13px 16px;color:#c9b7f6;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.garage-preview{height:250px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(ellipse at 50% 75%,#8861b844,transparent 50%),repeating-linear-gradient(115deg,transparent 0 48px,#ffffff06 49px 50px)}
+.garage-preview:after{content:"";position:absolute;bottom:22px;width:70%;height:22px;border-radius:50%;background:#0009;filter:blur(13px)}
+.garage-preview img{position:relative;z-index:1;width:min(88%,480px);height:230px;object-fit:contain;filter:drop-shadow(0 18px 15px #000b)}
+.garage-loading{color:#bcb2d0;font-size:13px;padding:24px;text-align:center}
+.garage-selected{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px;background:#0b0d16;border-top:1px solid #ffffff12}
+.garage-selected small{color:#a78bfa;font-size:10px;letter-spacing:1.4px;font-weight:900}.garage-selected h3{margin:4px 0;font-size:21px}.garage-selected p{margin:0;color:#aaa1ba;font-size:12px}
+.garage-list-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:22px 0 12px}.garage-list-head h3{margin:0}.garage-list-head p{margin:4px 0 0;color:#aaa1ba;font-size:12px}.garage-list-head>span{color:#c4aaff;font-size:12px;white-space:nowrap}
+.garage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.garage-card{min-width:0;overflow:hidden;border:1px solid #383047;border-radius:15px;background:linear-gradient(160deg,#1b1927,#10111a);padding:0;color:#fff;text-align:left;cursor:pointer}
+.garage-card.selected{border-color:#a78bfa;box-shadow:0 0 0 1px #a78bfa55,0 8px 25px #8b5cf622}
+.garage-card img{display:block;width:100%;height:112px;object-fit:contain;background:radial-gradient(ellipse at center,#56407877,#11121c 72%);padding:4px}
+.garage-card-info{padding:10px}.garage-card b{display:block;font-size:13px}.garage-card small{display:block;color:#aaa1ba;font-size:10px;margin-top:4px}.garage-status{display:inline-block;margin-top:8px;color:#c4aaff;font-size:10px;font-weight:900}
+.garage-pages{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 2px}.garage-pages span{color:#bdb2d2;font-size:12px}.garage-pages .btn{padding:9px 12px;font-size:12px}
+@media(min-width:700px){.garage-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.garage-preview{height:330px}.garage-preview img{height:300px}}
+@media(max-width:390px){.garage-selected{align-items:stretch;flex-direction:column}.garage-selected .btn{width:100%}.garage-preview{height:205px}.garage-preview img{height:190px}}
+
+
+
+.garage-preview{min-height:250px}
+.garage-preview canvas.garage-live{width:100%!important;height:250px!important;max-height:52vh}
+@media(min-width:700px){.garage-preview,.garage-preview canvas.garage-live{height:330px!important}}
+#carCanvas,#motoCanvas{image-rendering:auto}
+.drive-controls button{transition:transform .1s,background .15s}
+.drive-controls button:active{transform:scale(.94);background:#9b6cff!important}
+
+
+.sk{padding:10px;text-align:center;display:grid;gap:6px}.skp{font-size:34px;border-radius:14px;padding:14px}#skinGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.links{z-index:2147483647!important}
+
+#invSel{display:none}#invInfo{grid-column:1/-1;text-align:center;font-weight:800}
+
+@media(max-width:760px){.top .links,.links{position:static!important;width:100%!important;flex:1 0 100%;display:flex!important;background:none;border:0;padding:6px 0!important}.top .links button{flex:1;min-width:0;padding:10px 2px!important}.top,.top>*:first-child{flex-wrap:wrap}}
+
+</style></head>
+<body>
+<header class="top"><nav class="nav">
+<a class="brand" href="#" onclick="showPage('home');return false">mrz<span>.</span></a>
+<div class="coins"><span id="coinCount">0</span> moedas</div><button id="mrzMute" aria-label="Som">🔊</button>
+</nav></header>
+<main class="wrap">
+<section class="page active" id="home"><div class="h17"><p class="h17-k">JOGOS • DIVERSÃO • RESENHA</p><h1>Seu universo de jogos.</h1><p class="h17-s">Escolha o que você quer jogar.</p><hr><h2>Jogos</h2><div class="h17-g"><button onclick="openGame('flight')"><b>MRZ Flyght</b><small>Voe e desvie dos blocos</small></button><button onclick="openGame('car')"><b>Drive Car</b><small>Dirija pela cidade</small></button><button onclick="openGame('moto')"><b>Drive Moto</b><small>Pilote pela cidade</small></button><button onclick="openGame('wheel')"><b>Roleta</b><small>3 giros por dia</small></button></div><div class="h17-b"><button onclick="showPage('shop')">Loja de skins</button><button onclick="openGame('garage')">Garagem 3D</button><a href="https://youtube.com/@mrflocosz" target="_blank" rel="noopener">Canal do YouTube</a></div></div></section>
+<section class="page" id="games">
+<div class="section-head"><div><div class="eyebrow">ARCADE MRZ</div><h2>Jogos</h2><p>Jogue direto no navegador. Seus dados ficam salvos neste dispositivo.</p></div></div>
+<div class="tabs"><button data-g="flight" onclick="openGame('flight')">🟪 Flyght</button><button data-g="car" onclick="openGame('car')">🚗 Carro</button><button data-g="moto" onclick="openGame('moto')">🏍️ Moto</button><button data-g="wheel" onclick="openGame('wheel')">🎡 Roleta</button><button data-g="garage" onclick="openGame('garage')">🏁 Garagem 3D</button></div>
+<div class="panel gp" id="garageArea">
+<div class="garage-hero"><div class="eyebrow">MRZ CUSTOM GARAGE</div><h2>Garagem 3D</h2><p>Veja seus veículos em detalhes, escolha uma pintura e equipe para usar no jogo.</p><div class="garage-switch"><button class="on" id="garageCarTab" onclick="setGarageType('car')">🚗 CARROS</button><button id="garageMotoTab" onclick="setGarageType('moto')">🏍️ MOTOS</button></div></div>
+<div class="garage-stage"><div class="garage-stage-top"><span>VISUALIZAÇÃO 3D</span><span id="garageRarity">VEÍCULO MRZ</span></div><div class="garage-preview" id="garagePreview"><div class="garage-loading">Escolha um veículo para visualizar</div></div><div class="garage-selected"><div><small>SELECIONADO</small><h3 id="garageName">BMW M4</h3><p id="garageDesc">Esportivo de alto desempenho • acabamento metálico</p></div><button class="btn" id="garageEquip" onclick="equipGarageSelection()">Equipar veículo</button></div></div>
+<div class="garage-list-head"><div><h3>Minha coleção</h3><p>Pré-visualizações 3D • escolha seu próximo visual</p></div><span id="garageCount">0 veículos</span></div><div class="garage-grid" id="garageGrid"></div>
+<div class="garage-pages"><button class="btn secondary" id="garagePrev" onclick="garagePage(-1)">← Anterior</button><span id="garagePageLabel">1 / 1</span><button class="btn secondary" id="garageNext" onclick="garagePage(1)">Próxima →</button></div></div>
+<div class="panel gp on" id="flightArea"><div class="section-head"><div><span class="tag">JOGO 01</span><h2>MRZ FLYGHT</h2><p>Toque, clique ou aperte espaço para subir. Desvie dos blocos!</p></div><span class="game-icon">🟪</span></div>
+<div class="game-area"><div class="canvas-wrap"><canvas aria-label="Jogo MRZ Flyght" height="340" id="flightCanvas" width="560"></canvas><div class="game-controls"><button class="btn" onclick="startFlight()">Começar / reiniciar</button><button class="btn secondary" onclick="flap()">Voar ⬆</button></div><div class="panel" style="margin-top:14px;padding:16px;text-align:left"><div class="section-head" style="margin:0 0 12px"><div><b>Equipar skin</b><p style="margin:4px 0 0">Escolha uma skin que você já desbloqueou.</p></div></div><div class="skin-grid" id="flightSkinGrid"></div></div></div><aside><div class="stat">Pontuação<strong id="score">0</strong></div><div class="stat">Recorde<strong id="best">0</strong></div><div class="notice" id="gameMessage">Aperte “Começar” para jogar.</div><p class="muted">Dica: no celular, toque na área do jogo para voar. Cada passagem pelos blocos vale 1 ponto.</p></aside></div></div>
+<div class="panel gp" id="rouletteArea"><div class="section-head"><div><span class="tag">BÔNUS DIÁRIO</span><h2>MRZ ROULETTE</h2><p>Três giros grátis por dia. Recompensas virtuais, sem compras.</p></div><span class="game-icon">🎡</span></div>
+<div class="wheel-layout"><div class="wheelbox"><div class="wheel" id="wheel"></div></div><div><button class="btn" id="spinBtn" onclick="spinWheel()">Girar roleta</button><div class="card" style="padding:14px;margin-top:12px;text-align:center"><b>⭐ Exclusivas (só na roleta)</b><p>🟠 McLarem Laranja (carro)<br/>🌌 mrz Eclipse (Flyght)<br/>🏍️ <span id="exMoto">exclusiva de moto</span></p></div><div class="notice" id="wheelMessage">Boa sorte! Você pode ganhar 5, 10, 50 ou 100 moedas, ou uma skin.</div><p class="muted">As recompensas mais altas são mais difíceis de aparecer. As skins conquistadas ficam disponíveis na sua coleção.</p><div class="stat">Próxima rodada<strong id="spinStatus">Disponível agora</strong></div></div></div></div>
+<div class="panel gp" id="driveCarArea"><div class="section-head"><div><span class="tag">JOGO 02</span><h2>MRZ DRIVE CAR</h2><p>Câmera em terceira pessoa, atrás do carro. Cidade aberta e controles para celular.</p></div><span class="game-icon">🚗</span></div>
+<div class="game-area"><div class="canvas-wrap"><canvas aria-label="MRZ Drive Car" height="880" id="carCanvas" width="560"></canvas><div class="game-controls"><button class="btn" onclick="startDrive('car')">Começar / reiniciar</button><button class="btn secondary mrz-audio-toggle" data-audio-toggle>🔊 Som</button></div><div class="drive-controls"><button data-drive="left" onpointercancel="holdDrive('car','left',false)" onpointerdown="holdDrive('car','left',true)" onpointerup="holdDrive('car','left',false)">◀</button><button data-drive="brake" onpointercancel="holdDrive('car','brake',false)" onpointerdown="holdDrive('car','brake',true)" onpointerup="holdDrive('car','brake',false)">FREIO</button><button data-drive="gas" onpointercancel="holdDrive('car','gas',false)" onpointerdown="holdDrive('car','gas',true)" onpointerup="holdDrive('car','gas',false)">ACELERAR</button><button data-drive="right" onpointercancel="holdDrive('car','right',false)" onpointerdown="holdDrive('car','right',true)" onpointerup="holdDrive('car','right',false)">▶</button></div></div><aside><div class="stat">Veículo<strong id="carVehicle">BMW M4</strong></div><div class="stat">Distância<strong id="carScore">0 m</strong></div><div class="stat">Recorde<strong id="carBest">0 m</strong></div><div class="notice" id="carMessage">Toque em começar para dirigir.</div><label class="muted">Escolher veículo</label><div class="game-controls" id="carVehicleChoices"></div></aside></div></div>
+<div class="panel gp" id="driveMotoArea"><div class="section-head"><div><span class="tag">JOGO 03</span><h2>MRZ DRIVE MOTO</h2><p>Pilote em terceira pessoa, atrás da moto. Desvie dos veículos e explore a cidade.</p></div><span class="game-icon">🏍️</span></div>
+<div class="game-area"><div class="canvas-wrap"><canvas aria-label="MRZ Drive Moto" height="880" id="motoCanvas" width="560"></canvas><div class="game-controls"><button class="btn" onclick="startDrive('moto')">Começar / reiniciar</button><button class="btn secondary mrz-audio-toggle" data-audio-toggle>🔊 Som</button></div><div class="drive-controls"><button data-drive="left" onpointercancel="holdDrive('moto','left',false)" onpointerdown="holdDrive('moto','left',true)" onpointerup="holdDrive('moto','left',false)">◀</button><button data-drive="brake" onpointercancel="holdDrive('moto','brake',false)" onpointerdown="holdDrive('moto','brake',true)" onpointerup="holdDrive('moto','brake',false)">FREIO</button><button data-drive="gas" onpointercancel="holdDrive('moto','gas',false)" onpointerdown="holdDrive('moto','gas',true)" onpointerup="holdDrive('moto','gas',false)">ACELERAR</button><button data-drive="right" onpointercancel="holdDrive('moto','right',false)" onpointerdown="holdDrive('moto','right',true)" onpointerup="holdDrive('moto','right',false)">▶</button></div></div><aside><div class="stat">Veículo<strong id="motoVehicle">Kawasaki Ninja H2</strong></div><div class="stat">Distância<strong id="motoScore">0 m</strong></div><div class="stat">Recorde<strong id="motoBest">0 m</strong></div><div class="notice" id="motoMessage">Toque em começar para pilotar.</div><label class="muted">Veículos desbloqueados</label><div class="game-controls" id="motoVehicleChoices"></div><p class="muted">Os controles também funcionam com as setas do teclado.</p></aside></div></div>
+</section>
+<section class="page" id="shop">
+<div class="section-head"><div><div class="eyebrow">PERSONALIZE SEU PERSONAGEM</div><h2>Loja de skins</h2><p>Use suas moedas para desbloquear visuais do universo mrz.</p></div></div>
+<div class="notice">Preços oficiais: comum <b>10</b> · raro <b>20</b> · épico <b>30</b> · lendário <b>50</b> moedas. Skins exclusivas são especiais e não entram nessa tabela.</div>
+<div class="tabs" style="grid-template-columns:repeat(3,1fr)"><button data-s="flight" onclick="shopTab='flight';renderShop()">🟪 Flyght</button><button data-s="car" onclick="shopTab='car';renderShop()">🚗 Carro (0)</button><button data-s="moto" onclick="shopTab='moto';renderShop()">🏍️ Moto (0)</button></div><div class="skin-grid" id="skinGrid"></div>
+</section>
+<section class="page" id="youtube">
+<div class="hero"><div><div class="eyebrow">ACOMPANHE O MRZ</div><h1>Canal do<br/><span>mrz.</span></h1><p>Vídeos, games e novidades. Acesse o canal oficial e acompanhe os próximos conteúdos.</p><div class="actions"><a class="btn" href="https://youtube.com/@mrflocosz" rel="noopener" style="text-decoration:none" target="_blank">▶ Acessar YouTube</a></div></div><div class="hero-art"><div style="z-index:1;font-size:76px">▶</div></div></div></section>
+<section class="page" id="about"><div class="section-head"><div><div class="eyebrow">SOBRE O PROJETO</div><h2>Feito para se divertir.</h2><p>O mrz é um cantinho de jogos e conteúdo criado para reunir minigames, desafios e novidades.</p></div></div><div class="card"><h3>O universo mrz</h3><p>O mrz 2.0 reúne MRZ Flyght, MRZ Drive Car e MRZ Drive Moto, com garagem, loja de skins do Flyght e roleta.</p><p class="muted">Versão inicial · Site independente</p></div><a class="btn" style="display:block;text-align:center;text-decoration:none;margin:14px 0" href="https://youtube.com/@mrflocosz" target="_blank" rel="noopener">▶ Canal no YouTube</a><h2 class="h2h">🔥 A história do mrz</h2><ol class="tl"><li><b>O começo</b><p>Tudo começou com o canal <b>mrz</b> no YouTube (@mrflocosz): jogos, diversão, resenha e uma comunidade em volta.</p></li><li><b>A identidade</b><p>Preto, roxo e branco, estética gamer, urbana e neon, inspiração nos animes e o nome sempre em minúsculas.</p></li><li><b>mrz 2.0</b><p>A ideia cresceu além do YouTube e virou este site, com jogos, loja, skins, moedas e roleta.</p></li><li><b>A evolução</b><p>A marca ganhou artes e banners que misturam anime, carros e jogos.</p></li><li><b>Hoje</b><p>Uma marca em construção. Cada vídeo, jogo e novidade é mais um capítulo.</p></li></ol></section>
+</main>
+<nav id="tabbar"><button data-page="home" class="active" onclick="showPage('home')"><i>🏠</i>Início</button><button data-page="games" onclick="openGame('flight')"><i>🎮</i>Jogar</button><button data-tab="garage" onclick="openGame('garage')"><i>🔧</i>Garagem</button><button data-page="shop" onclick="showPage('shop')"><i>🛒</i>Loja</button><button data-page="about" onclick="showPage('about')"><i>☰</i>Mais</button></nav>
+<footer class="footer">© <span id="year"></span> mrz. Feito para jogar e se divertir. • versão 18 • garagem interativa + som + colisão</footer>
+<div class="toast" id="toast"></div>
+
+<style>.sk{padding:10px;text-align:center;display:grid;gap:6px}.skp{font-size:34px;border-radius:14px;padding:14px}#skinGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.links{z-index:2147483647!important}</style><style>#invSel{display:none}#invInfo{grid-column:1/-1;text-align:center;font-weight:800}</style><style>@media(max-width:760px){.top .links,.links{position:static!important;width:100%!important;flex:1 0 100%;display:flex!important;background:none;border:0;padding:6px 0!important}.top .links button{flex:1;min-width:0;padding:10px 2px!important}.top,.top>*:first-child{flex-wrap:wrap}}</style>
+
+<div id="mrzRuntimeStatus" style="position:fixed;z-index:99999;left:10px;right:10px;bottom:72px;padding:10px 14px;border:1px solid #8b5cf6;border-radius:12px;background:#100b1d;color:#fff;font:13px system-ui;display:none;">Não foi possível carregar o motor 3D. Verifique sua conexão ou coloque three.min.js em js/vendor/.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="(function(){var s=document.getElementById('mrzRuntimeStatus');s.textContent='Motor 3D indisponível: não foi possível carregar Three.js pela internet. Flyght e loja continuam disponíveis.';s.style.display='block';document.querySelectorAll('#carCanvas,#motoCanvas').forEach(function(c){c.style.display='none'});document.querySelectorAll('.drive-controls').forEach(function(c){c.style.display='none'});})()"></script>
+<script>
+// Cenário do Flyght e logo neon.
+(()=>{
+const gradient=(c,h,cores)=>{const g=c.createLinearGradient(0,0,0,h);cores.forEach((k,i)=>g.addColorStop(i/(cores.length-1),k));return g};
+const box=(c,x,y,w,h,cor)=>{c.fillStyle=cor;c.fillRect(x,y,w,h)};
+const stars=(c,f)=>{for(let i=0;i<60;i++){c.globalAlpha=.35+.45*Math.abs(Math.sin(f*.03+i));box(c,((i*97-f*.15)%560+560)%560,(i*53)%200,i%7?1.5:2.5,i%7?1.5:2.5,'#fff')}c.globalAlpha=1};
+const city=(c,f,vel,alt,cor,luz)=>{const w=56,d=f*vel,ini=Math.floor(d/w);for(let i=0;i<12;i++){const n=ini+i,x=n*w-d,h=alt+(n*37)%70,y=340-h;box(c,x,y,w-4,h,cor);for(let a=y+8;a<332;a+=14)for(let b=6;b<w-12;b+=12)if((n*7+a+b)%5<2)box(c,x+b,a,4,6,luz)}};
+window.neon=(c,x,y,t)=>{c.save();c.font='900 '+t+'px system-ui';c.textAlign='center';c.shadowColor='#a855f7';c.shadowBlur=20;c.fillStyle='#fff';c.globalAlpha=.85;c.fillText('mrz',x,y);c.restore()};
+window.flightSky=(c,f=0)=>{c.save();box(c,0,0,560,340,gradient(c,340,['#070818','#1b1145','#5b2a7a','#c2557f']));stars(c,f);window.neon(c,280,92,58);city(c,f,.35,70,'#241a4a','#7c6bb8');city(c,f,.9,38,'#100c24','#00d9ff');c.restore()};
+})();
+</script>
+<script>
+// MRZ 2.0 — navegação, economia, Flyght base e persistência V12.
+
+const $=id=>document.getElementById(id);
+function normalizeSave(raw){const s=raw&&typeof raw==='object'?raw:{};s.coins=Number(s.coins)||0;s.owned=Array.isArray(s.owned)?s.owned:['skin-default'];if(!s.owned.includes('skin-default'))s.owned.unshift('skin-default');if(!s.owned.includes(s.equipped))s.equipped='skin-default';s.best=Number(s.best)||0;return s}
+function load(){try{return normalizeSave(JSON.parse(localStorage.getItem('mrzSave')))}catch(e){return normalizeSave(null)}}
+let save=load();
+function persist(){try{localStorage.setItem('mrzSave',JSON.stringify(save))}catch(e){}updateUI()}
+function updateUI(){$('coinCount').textContent=save.coins;$('best').textContent=save.best||0;$('year').textContent=new Date().getFullYear();renderShop();renderFlightSkins();checkSpin()}
+function toast(msg){let t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2400)}
+function showPage(id){if(id!=='games'&&window.MRZ3DDrive)window.MRZ3DDrive.pause();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='shop')renderShop()}
+const skins=[
+{id:'skin-default',name:'Original',rarity:'Comum',price:0,emoji:'🟪',bg:'#b98cff'},
+{id:'skin-cloud',name:'Nuvem',rarity:'Comum',price:10,emoji:'☁️',bg:'#8ddcff'},
+{id:'skin-mint',name:'Menta',rarity:'Comum',price:10,emoji:'🟩',bg:'#62dca4'},
+{id:'skin-berry',name:'Amora',rarity:'Rara',price:20,emoji:'🫐',bg:'#8a73e8'},
+{id:'skin-ice',name:'Gelo',rarity:'Rara',price:20,emoji:'🧊',bg:'#6bdcff'},
+{id:'skin-neon',name:'Neon',rarity:'Lendária',price:50,emoji:'💜',bg:'#c45cff'},
+{id:'skin-crown',name:'Coroa',rarity:'Lendária',price:50,emoji:'👑',bg:'#f4c84f'},
+{id:'skin-sun',name:'Solzinho',rarity:'Comum',price:10,emoji:'🌞',bg:'#ffbd4a'},
+{id:'skin-watermelon',name:'Melancia',rarity:'Comum',price:10,emoji:'🍉',bg:'#ff718c'},
+{id:'skin-lemon',name:'Limão',rarity:'Comum',price:10,emoji:'🍋',bg:'#d7ec54'},
+{id:'skin-orange',name:'Laranja',rarity:'Comum',price:10,emoji:'🍊',bg:'#ff9d42'},
+{id:'skin-frog',name:'Sapinho',rarity:'Comum',price:10,emoji:'🐸',bg:'#78d85e'},
+{id:'skin-chick',name:'Pintinho',rarity:'Comum',price:10,emoji:'🐥',bg:'#ffe16a'},
+{id:'skin-panda',name:'Panda',rarity:'Comum',price:10,emoji:'🐼',bg:'#d8d8e8'},
+{id:'skin-ghost',name:'Fantasma',rarity:'Comum',price:10,emoji:'👻',bg:'#c7c9ff'},
+{id:'skin-heart',name:'Coração',rarity:'Comum',price:10,emoji:'💖',bg:'#ff78bd'},
+{id:'skin-star',name:'Estrelinha',rarity:'Comum',price:10,emoji:'⭐',bg:'#ffd65b'},
+{id:'skin-mushroom',name:'Cogumelo',rarity:'Comum',price:10,emoji:'🍄',bg:'#f27b70'},
+{id:'skin-turtle',name:'Tartaruga',rarity:'Comum',price:10,emoji:'🐢',bg:'#63c99a'},
+{id:'skin-robot',name:'Robô',rarity:'Rara',price:20,emoji:'🤖',bg:'#69b9e8'},
+{id:'skin-alien',name:'Alien',rarity:'Rara',price:20,emoji:'👽',bg:'#83d66a'},
+{id:'skin-fox',name:'Raposa',rarity:'Rara',price:20,emoji:'🦊',bg:'#ff9855'},
+{id:'skin-cat',name:'Gatinho',rarity:'Rara',price:20,emoji:'🐱',bg:'#e9a6d0'},
+{id:'skin-shark',name:'Tubarão',rarity:'Rara',price:20,emoji:'🦈',bg:'#67b9d9'},
+{id:'skin-bat',name:'Morcego',rarity:'Rara',price:20,emoji:'🦇',bg:'#9b83d8'},
+{id:'skin-unicorn',name:'Unicórnio',rarity:'Rara',price:20,emoji:'🦄',bg:'#e8a4ed'},
+{id:'skin-koala',name:'Coala',rarity:'Rara',price:20,emoji:'🐨',bg:'#aeb9c9'},
+{id:'skin-octopus',name:'Polvinho',rarity:'Rara',price:20,emoji:'🐙',bg:'#e77ba9'},
+{id:'skin-dragon',name:'Dragão',rarity:'Lendária',price:50,emoji:'🐉',bg:'#e75a62'},
+{id:'skin-phoenix',name:'Fênix',rarity:'Lendária',price:50,emoji:'🔥',bg:'#ff914d'},
+{id:'skin-galaxy',name:'Galáxia',rarity:'Lendária',price:50,emoji:'🌌',bg:'#8062e9'},
+{id:'skin-diamond',name:'Diamante',rarity:'Lendária',price:50,emoji:'💎',bg:'#5bdcf0'},
+{id:'skin-lightning',name:'Trovão',rarity:'Lendária',price:50,emoji:'⚡',bg:'#f5d34e'},
+{id:'skin-king',name:'Rei',rarity:'Lendária',price:50,emoji:'🤴',bg:'#f0b94f'},
+{id:'skin-rocket',name:'Foguete',rarity:'Lendária',price:50,emoji:'🚀',bg:'#ed8060'},
+{id:'skin-rainbow',name:'Arco-íris',rarity:'Lendária',price:50,emoji:'🌈',bg:'#e58acb'},
+{id:'skin-crystal',name:'Cristal',rarity:'Lendária',price:50,emoji:'🔮',bg:'#b18aff'},
+{id:'skin-shadow',name:'Sombra',rarity:'Épica',price:30,emoji:'🌑',bg:'#635b83'},
+{id:'skin-samurai',name:'Samurai',rarity:'Épica',price:30,emoji:'🥷',bg:'#b94f63'},
+{id:'skin-cyber',name:'Cyber',rarity:'Épica',price:30,emoji:'🦾',bg:'#42b9c9'},
+{id:'skin-volcano',name:'Vulcão',rarity:'Épica',price:30,emoji:'🌋',bg:'#ef684c'},
+{id:'skin-portal',name:'Portal',rarity:'Épica',price:30,emoji:'🌀',bg:'#8265d9'},
+{id:'skin-ninja',name:'Ninja',rarity:'Épica',price:30,emoji:'🗡️',bg:'#34394c'},
+{id:'skin-comet',name:'Cometa',rarity:'Épica',price:30,emoji:'☄️',bg:'#e68b52'},
+{id:'skin-aurora',name:'Aurora',rarity:'Épica',price:30,emoji:'✨',bg:'#57b8a7'},
+{id:'skin-magma',name:'Magma',rarity:'Épica',price:30,emoji:'🌋',bg:'#ed563d'},
+{id:'skin-astral',name:'Astral',rarity:'Lendária',price:50,emoji:'🌠',bg:'#6751c9'},
+{id:'skin-pirata',name:'Pirata',rarity:'Rara',price:20,emoji:'🏴‍☠️',bg:'#9a7548'},
+{id:'skin-bolha',name:'Bolha',rarity:'Comum',price:10,emoji:'🫧',bg:'#72d9e9'},
+{id:'skin-robot-gold',name:'Robô Dourado',rarity:'Lendária',price:50,emoji:'🤖',bg:'#d9a72e'}
+];
+function rarityClass(r){return ({'Comum':'common','Rara':'rare','Épica':'epic','Lendária':'legendary'})[r]||'common'}
+function skinCard(s,owned,forFlight=false){return `<div class="skin ${owned?'owned':''}"><div class="avatar" style="--skin-bg:${s.bg||'#b98cff'}">${s.emoji}</div><b>${s.name}</b><p class="rarity-${rarityClass(s.rarity)}">${s.rarity}</p>${forFlight?(save.equipped===s.id?'<button disabled>Equipada ✓</button>':`<button onclick="equipSkin('${s.id}')">Equipar</button>`):(owned?`<button onclick="equipSkin('${s.id}')">${save.equipped===s.id?'Equipada ✓':'Equipar'}</button>`:`<button onclick="buySkin('${s.id}')">🪙 ${s.price} moedas</button>`)}</div>`}
+function renderShop(){$('skinGrid').innerHTML=skins.map(s=>skinCard(s,save.owned.includes(s.id))).join('')}
+function renderFlightSkins(){let grid=$('flightSkinGrid');if(!grid)return;grid.innerHTML=skins.filter(s=>save.owned.includes(s.id)).map(s=>skinCard(s,true,true)).join('')}
+function equipSkin(id){if(!save.owned.includes(id))return;save.equipped=id;persist();toast('Skin equipada!')}
+function buySkin(id){let s=skins.find(x=>x.id===id);if(!s||save.owned.includes(id))return;if(save.coins<s.price){toast('Moedas insuficientes!');return}save.coins-=s.price;save.owned.push(id);persist();toast('Skin '+s.name+' desbloqueada!')}
+function checkSpin(){let today=new Date().toLocaleDateString('en-CA');let available=save.lastSpin!==today;$('spinBtn').disabled=!available;$('spinBtn').style.opacity=available?'1':'.5';$('spinStatus').textContent=available?'Disponível agora':'Volte amanhã'}
+const PRIZES=[['5 🪙','coins',5,.40],['10 🪙','coins',10,.22],['Comum','skin','Comum',.14],['Rara','skin','Rara',.11],['Épica','skin','Épica',.06],['50 🪙','coins',50,.045],['Lendária','skin','Lendária',.015],['100 🪙','coins',100,.01]];
+function spinWheel(){let today=new Date().toLocaleDateString('en-CA');if(save.lastSpin===today){toast('Volte amanhã!');return}let r=Math.random(),i=0;while(i<7&&r>PRIZES[i][3]){r-=PRIZES[i][3];i++}let [,type,v]=PRIZES[i],result;if(type==='coins'){save.coins+=v;result='Você ganhou '+v+' moedas!'}else{let c=skins.filter(x=>x.rarity===v&&!save.owned.includes(x.id));if(c.length){let k=c[Math.floor(Math.random()*c.length)];save.owned.push(k.id);result='Você ganhou '+k.emoji+' '+k.name+' ('+v+')!'}else{let f={Comum:10,Rara:20,'Épica':30,'Lendária':50}[v];save.coins+=f;result='Skins repetidas: +'+f+' moedas.'}}save.lastSpin=today;localStorage.setItem('mrzSave',JSON.stringify(save));$('spinBtn').disabled=true;$('wheelMessage').textContent='Girando...';$('wheel').style.transform=`rotate(${1800-i*45-22.5}deg)`;setTimeout(()=>{updateUI();$('wheelMessage').textContent=result;toast(result)},3100)}
+PRIZES.forEach((p,i)=>{let e=document.createElement('i');e.textContent=p[0];e.style.transform=`translate(-50%,-50%) rotate(${i*45+22.5}deg) translateY(-92px)`;$('wheel').appendChild(e)});
+// MRZ FLYGHT: jogo de habilidade simples, sem apostas ou compras.
+const canvas=$('flightCanvas'),ctx=canvas.getContext('2d');let player,blocks,score,running,frame,raf,waiting;
+function drawIdle(){ctx.clearRect(0,0,560,340);flightSky(ctx,0);ctx.fillStyle='#a98aff';ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillText('MRZ FLYGHT',280,150);ctx.fillStyle='#c8bddb';ctx.font='14px system-ui';ctx.fillText('Toque em Começar para jogar',280,175)}
+function startFlight(){cancelAnimationFrame(raf);player={x:115,y:165,vy:0};blocks=[];score=0;frame=0;running=true;waiting=true;$('score').textContent=0;$('gameMessage').textContent='Boa sorte! Desvie dos blocos.';raf=requestAnimationFrame(loop)}
+function flap(){if(!running){startFlight();return}waiting=false;player.vy=-5.4}
+function endFlight(){running=false;cancelAnimationFrame(raf);if(score>save.best){save.best=score;persist()}$('gameMessage').textContent='Fim de jogo! Você fez '+score+' ponto(s). Toque em Começar para tentar de novo.';drawScene()}
+function drawScene(){ctx.clearRect(0,0,560,340);flightSky(ctx,frame);blocks.forEach(b=>{ctx.fillStyle='#8b5cf6';ctx.fillRect(b.x,0,48,b.gapY);ctx.fillRect(b.x,b.gapY+112,48,340);ctx.fillStyle='#b99aff';ctx.fillRect(b.x-4,b.gapY-12,56,12);ctx.fillRect(b.x-4,b.gapY+112,56,12)});let activeSkin=skins.find(s=>s.id===save.equipped)||skins[0];if(activeSkin.id==='skin-default'){ctx.fillStyle='#d7c2ff';ctx.fillRect(player.x-14,player.y-14,28,28);ctx.fillStyle='#35234d';ctx.fillRect(player.x-7,player.y-5,5,6);ctx.fillRect(player.x+4,player.y-5,5,6)}else{ctx.font='30px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(activeSkin.emoji,player.x,player.y);ctx.textBaseline='alphabetic'}ctx.fillStyle='#fff';ctx.font='bold 18px system-ui';ctx.textAlign='left';ctx.fillText(score,18,28)}
+function loop(){if(!running)return;if(waiting){drawScene();ctx.textAlign='center';ctx.fillText('Toque para voar',280,110);raf=requestAnimationFrame(loop);return}frame++;player.vy+=.27;player.y+=player.vy;if(frame%92===0)blocks.push({x:580,gapY:65+Math.random()*130,passed:false});blocks.forEach(b=>{b.x-=2.7;if(!b.passed&&b.x+48<player.x){b.passed=true;score++;$('score').textContent=score}});blocks=blocks.filter(b=>b.x>-60);let hit=player.y<10||player.y>330||blocks.some(b=>player.x+12>b.x&&player.x-12<b.x+48&&(player.y-12<b.gapY||player.y+12>b.gapY+112));drawScene();if(hit){endFlight();return}raf=requestAnimationFrame(loop)}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();flap()});document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('games').classList.contains('active')&&$('flightArea').classList.contains('on')){e.preventDefault();flap()}});
+
+// Estado e controles básicos: a simulação de carro/moto é carregada pelo motor 3D.
+const driveState={car:null,moto:null};
+function driveSetup(type){const canvas=$(type==='car'?'carCanvas':'motoCanvas');return {type,canvas,ctx:canvas.getContext('2d'),running:false,raf:0,keys:{left:false,right:false,gas:false,brake:false},vehicle:type==='car'?'BMW M4':'Kawasaki Ninja H2',distance:0,got:0,last:0}}
+function drawDrive(st){} // O módulo drive3d.js substitui esta função após o WebGL inicializar.
+function selectVehicle(type,name){const st=driveState[type]||(driveState[type]=driveSetup(type));st.vehicle=name;$(type+'Vehicle').textContent=name;if(window.MRZ3DDrive&&window.drawDrive)drawDrive(st)}
+function openDrive(type){$('drive'+(type==='car'?'Car':'Moto')+'Area').scrollIntoView({behavior:'smooth',block:'start'});const st=driveState[type]||(driveState[type]=driveSetup(type));if(window.MRZ3DDrive)drawDrive(st)}
+function holdDrive(type,key,on){const st=driveState[type]||(driveState[type]=driveSetup(type));st.keys[key]=on}
+['car','moto'].forEach(type=>{const st=driveState[type]=driveSetup(type);$(type+'Best').textContent=(localStorage.getItem('mrz_'+type+'_Best')||'0')+' m'});
+function openGame(g){showPage('games');if(g!=='car'&&g!=='moto'&&window.MRZ3DDrive)window.MRZ3DDrive.pause();else if(window.MRZ3DDrive){const other=g==='car'?'moto':'car';const os=window.MRZ3DDrive.state(other);if(os&&os.running){os.running=false;cancelAnimationFrame(os.raf)}}let id={flight:'flightArea',car:'driveCarArea',moto:'driveMotoArea',wheel:'rouletteArea'}[g];document.querySelectorAll('.gp').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===g));if(g!=='flight'&&running){running=false;cancelAnimationFrame(raf);drawIdle()}if(driveState[g])drawDrive(driveState[g])}
+drawIdle();updateUI();document.querySelector('[data-g=flight]').classList.add('on');
+
+
+</script>
+<script>
+// Catálogo original de skins V12: Flyght, carro, moto e exclusivas.
+var carSkins=[
+{id:"car-01",name:"car-01",rarity:"WMB M4",price:10,emoji:"\ud83c\udfce\ufe0f",bg:"#2588e8",color:"#2588e8",desc:"Cup\u00ea esportivo \u2022 rodas duplas \u2022 grade escura",detail:"Visual exclusivo MRZ \u2022 Cup\u00ea esportivo \u2022 rodas duplas \u2022 grade escura"},
+{id:"car-02",name:"car-02",rarity:"WMB M3",price:20,emoji:"\ud83c\udfce\ufe0f",bg:"#d9dce5",color:"#d9dce5",desc:"Sed\u00e3 esportivo \u2022 cap\u00f4 ventilado \u2022 rodas grafite",detail:"Visual exclusivo MRZ \u2022 Sed\u00e3 esportivo \u2022 cap\u00f4 ventilado \u2022 rodas grafite"},
+{id:"car-03",name:"car-03",rarity:"WMB M5",price:30,emoji:"\ud83d\ude98",bg:"#151923",color:"#151923",desc:"Sed\u00e3 premium \u2022 faixa lateral \u2022 rodas 5 raios",detail:"Visual exclusivo MRZ \u2022 Sed\u00e3 premium \u2022 faixa lateral \u2022 rodas 5 raios"},
+{id:"car-04",name:"car-04",rarity:"WMB M8",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#a32636",color:"#a32636",desc:"Gran cup\u00ea \u2022 teto preto \u2022 aerof\u00f3lio GT",detail:"Visual exclusivo MRZ \u2022 Gran cup\u00ea \u2022 teto preto \u2022 aerof\u00f3lio GT"},
+{id:"car-05",name:"car-05",rarity:"WMB X6M",price:30,emoji:"\ud83d\ude99",bg:"#6e7480",color:"#6e7480",desc:"SUV esportivo \u2022 carroceria larga \u2022 rodas grandes",detail:"Visual exclusivo MRZ \u2022 SUV esportivo \u2022 carroceria larga \u2022 rodas grandes"},
+{id:"car-06",name:"car-06",rarity:"Auda RS7",price:20,emoji:"\ud83c\udfce\ufe0f",bg:"#d7dbe2",color:"#d7dbe2",desc:"Fastback \u2022 far\u00f3is afilados \u2022 difusor traseiro",detail:"Visual exclusivo MRZ \u2022 Fastback \u2022 far\u00f3is afilados \u2022 difusor traseiro"},
+{id:"car-07",name:"car-07",rarity:"Auda R8X",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#18a9a0",color:"#18a9a0",desc:"Supercarro \u2022 entradas laterais \u2022 asa traseira",detail:"Visual exclusivo MRZ \u2022 Supercarro \u2022 entradas laterais \u2022 asa traseira"},
+{id:"car-08",name:"car-08",rarity:"Auda RS3",price:10,emoji:"\ud83d\ude97",bg:"#f0c22e",color:"#f0c22e",desc:"Hatch esportivo \u2022 saia lateral \u2022 rodas pretas",detail:"Visual exclusivo MRZ \u2022 Hatch esportivo \u2022 saia lateral \u2022 rodas pretas"},
+{id:"car-09",name:"car-09",rarity:"Auda Q8R",price:30,emoji:"\ud83d\ude99",bg:"#713e9c",color:"#713e9c",desc:"SUV coup\u00e9 \u2022 grade ampla \u2022 teto panor\u00e2mico",detail:"Visual exclusivo MRZ \u2022 SUV coup\u00e9 \u2022 grade ampla \u2022 teto panor\u00e2mico"},
+{id:"car-10",name:"car-10",rarity:"Auda TT-R",price:20,emoji:"\ud83c\udfce\ufe0f",bg:"#f1f1f1",color:"#f1f1f1",desc:"Cup\u00ea compacto \u2022 traseira curta \u2022 spoiler",detail:"Visual exclusivo MRZ \u2022 Cup\u00ea compacto \u2022 traseira curta \u2022 spoiler"},
+{id:"car-11",name:"car-11",rarity:"Merce C63",price:30,emoji:"\ud83d\ude98",bg:"#20252d",color:"#20252d",desc:"Sed\u00e3 AMG-style \u2022 cap\u00f4 longo \u2022 rodas multirraios",detail:"Visual exclusivo MRZ \u2022 Sed\u00e3 AMG-style \u2022 cap\u00f4 longo \u2022 rodas multirraios"},
+{id:"car-12",name:"car-12",rarity:"Merce A45",price:10,emoji:"\ud83d\ude97",bg:"#e34c58",color:"#e34c58",desc:"Hatch performance \u2022 splitter dianteiro \u2022 faixa",detail:"Visual exclusivo MRZ \u2022 Hatch performance \u2022 splitter dianteiro \u2022 faixa"},
+{id:"car-13",name:"car-13",rarity:"Merce E63",price:50,emoji:"\ud83d\ude98",bg:"#b7c5d4",color:"#b7c5d4",desc:"Sed\u00e3 luxo \u2022 kit widebody \u2022 pin\u00e7as vermelhas",detail:"Visual exclusivo MRZ \u2022 Sed\u00e3 luxo \u2022 kit widebody \u2022 pin\u00e7as vermelhas"},
+{id:"car-14",name:"car-14",rarity:"Merce GTR-X",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#c9a44b",color:"#c9a44b",desc:"Esportivo GT \u2022 cap\u00f4 baixo \u2022 asa fixa",detail:"Visual exclusivo MRZ \u2022 Esportivo GT \u2022 cap\u00f4 baixo \u2022 asa fixa"},
+{id:"car-15",name:"car-15",rarity:"Merce GLC-R",price:20,emoji:"\ud83d\ude99",bg:"#647c8e",color:"#647c8e",desc:"SUV \u2022 grade vertical \u2022 rodas robustas",detail:"Visual exclusivo MRZ \u2022 SUV \u2022 grade vertical \u2022 rodas robustas"},
+{id:"car-16",name:"car-16",rarity:"Nissam GTR",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#4169d8",color:"#4169d8",desc:"Esportivo japon\u00eas \u2022 cap\u00f4 com entradas \u2022 asa alta",detail:"Visual exclusivo MRZ \u2022 Esportivo japon\u00eas \u2022 cap\u00f4 com entradas \u2022 asa alta"},
+{id:"car-17",name:"car-17",rarity:"Nissam 370Z",price:20,emoji:"\ud83c\udfce\ufe0f",bg:"#e46b25",color:"#e46b25",desc:"Cup\u00ea traseira curta \u2022 rodas bronze \u2022 faixa",detail:"Visual exclusivo MRZ \u2022 Cup\u00ea traseira curta \u2022 rodas bronze \u2022 faixa"},
+{id:"car-18",name:"car-18",rarity:"Nissam Silvia S15",price:30,emoji:"\ud83d\ude97",bg:"#f0f0f0",color:"#f0f0f0",desc:"Drift \u2022 body kit largo \u2022 aerof\u00f3lio",detail:"Visual exclusivo MRZ \u2022 Drift \u2022 body kit largo \u2022 aerof\u00f3lio"},
+{id:"car-19",name:"car-19",rarity:"Nissam Skyline R34",price:50,emoji:"\ud83d\ude98",bg:"#2879c8",color:"#2879c8",desc:"\u00cdcone tuner \u2022 quatro lanternas \u2022 cap\u00f4 escuro",detail:"Visual exclusivo MRZ \u2022 \u00cdcone tuner \u2022 quatro lanternas \u2022 cap\u00f4 escuro"},
+{id:"car-20",name:"car-20",rarity:"Nissam Z Nismo",price:10,emoji:"\ud83c\udfce\ufe0f",bg:"#a8d7c8",color:"#a8d7c8",desc:"Esportivo moderno \u2022 linhas angulares \u2022 rodas",detail:"Visual exclusivo MRZ \u2022 Esportivo moderno \u2022 linhas angulares \u2022 rodas"},
+{id:"car-21",name:"car-21",rarity:"Toyta Supra MK5",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#f07824",color:"#f07824",desc:"Cup\u00ea japon\u00eas \u2022 teto preto \u2022 asa GT",detail:"Visual exclusivo MRZ \u2022 Cup\u00ea japon\u00eas \u2022 teto preto \u2022 asa GT"},
+{id:"car-22",name:"car-22",rarity:"Toyta Supra MK4",price:30,emoji:"\ud83c\udfce\ufe0f",bg:"#f0d23e",color:"#f0d23e",desc:"Cl\u00e1ssico tuner \u2022 body kit \u2022 rodas profundas",detail:"Visual exclusivo MRZ \u2022 Cl\u00e1ssico tuner \u2022 body kit \u2022 rodas profundas"},
+{id:"car-23",name:"car-23",rarity:"Toyta GR86",price:10,emoji:"\ud83d\ude97",bg:"#bd2739",color:"#bd2739",desc:"Cup\u00ea leve \u2022 cap\u00f4 ventilado \u2022 saia lateral",detail:"Visual exclusivo MRZ \u2022 Cup\u00ea leve \u2022 cap\u00f4 ventilado \u2022 saia lateral"},
+{id:"car-24",name:"car-24",rarity:"Toyta Chaser JZX",price:20,emoji:"\ud83d\ude98",bg:"#d5d8df",color:"#d5d8df",desc:"Sed\u00e3 drift \u2022 rodas largas \u2022 visual retr\u00f4",detail:"Visual exclusivo MRZ \u2022 Sed\u00e3 drift \u2022 rodas largas \u2022 visual retr\u00f4"},
+{id:"car-25",name:"car-25",rarity:"Toyta GR Yaris",price:20,emoji:"\ud83d\ude97",bg:"#e9e9ef",color:"#e9e9ef",desc:"Hatch rally \u2022 para-lamas largos \u2022 aerof\u00f3lio",detail:"Visual exclusivo MRZ \u2022 Hatch rally \u2022 para-lamas largos \u2022 aerof\u00f3lio"},
+{id:"car-26",name:"car-26",rarity:"Porsh 911 GT",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#e9d6bd",color:"#e9d6bd",desc:"Esportivo cl\u00e1ssico \u2022 traseira arredondada \u2022 asa",detail:"Visual exclusivo MRZ \u2022 Esportivo cl\u00e1ssico \u2022 traseira arredondada \u2022 asa"},
+{id:"car-27",name:"car-27",rarity:"Porsh Cayman",price:30,emoji:"\ud83c\udfce\ufe0f",bg:"#7f9cae",color:"#7f9cae",desc:"Cup\u00ea m\u00e9dio \u2022 entradas laterais \u2022 rodas prata",detail:"Visual exclusivo MRZ \u2022 Cup\u00ea m\u00e9dio \u2022 entradas laterais \u2022 rodas prata"},
+{id:"car-28",name:"car-28",rarity:"Porsh Taycan",price:20,emoji:"\ud83d\ude98",bg:"#6e7d8a",color:"#6e7d8a",desc:"El\u00e9trico esportivo \u2022 faixa luminosa \u2022 teto vidro",detail:"Visual exclusivo MRZ \u2022 El\u00e9trico esportivo \u2022 faixa luminosa \u2022 teto vidro"},
+{id:"car-29",name:"car-29",rarity:"Porsh Macan S",price:10,emoji:"\ud83d\ude99",bg:"#263d54",color:"#263d54",desc:"SUV esportivo \u2022 rodas grandes \u2022 difusor",detail:"Visual exclusivo MRZ \u2022 SUV esportivo \u2022 rodas grandes \u2022 difusor"},
+{id:"car-30",name:"car-30",rarity:"Porsh 918X",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#36a987",color:"#36a987",desc:"Hipercarro \u2022 cockpit baixo \u2022 detalhes carbono",detail:"Visual exclusivo MRZ \u2022 Hipercarro \u2022 cockpit baixo \u2022 detalhes carbono"},
+{id:"car-31",name:"car-31",rarity:"Lambor Avent-X",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#c8d33a",color:"#c8d33a",desc:"Supercarro angular \u2022 portas marcadas \u2022 asa",detail:"Visual exclusivo MRZ \u2022 Supercarro angular \u2022 portas marcadas \u2022 asa"},
+{id:"car-32",name:"car-32",rarity:"Lambor Hurax",price:30,emoji:"\ud83c\udfce\ufe0f",bg:"#f28b28",color:"#f28b28",desc:"Cup\u00ea baixo \u2022 entradas geom\u00e9tricas \u2022 rodas Y",detail:"Visual exclusivo MRZ \u2022 Cup\u00ea baixo \u2022 entradas geom\u00e9tricas \u2022 rodas Y"},
+{id:"car-33",name:"car-33",rarity:"Lambor Urus-R",price:20,emoji:"\ud83d\ude99",bg:"#353b46",color:"#353b46",desc:"SUV superesportivo \u2022 widebody \u2022 teto preto",detail:"Visual exclusivo MRZ \u2022 SUV superesportivo \u2022 widebody \u2022 teto preto"},
+{id:"car-34",name:"car-34",rarity:"Lambor Temer-X",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#a9d9d2",color:"#a9d9d2",desc:"Hipercarro \u2022 far\u00f3is finos \u2022 difusor agressivo",detail:"Visual exclusivo MRZ \u2022 Hipercarro \u2022 far\u00f3is finos \u2022 difusor agressivo"},
+{id:"car-35",name:"car-35",rarity:"Lambor Gallar",price:30,emoji:"\ud83c\udfce\ufe0f",bg:"#d43c4b",color:"#d43c4b",desc:"Cl\u00e1ssico V10 \u2022 linhas baixas \u2022 asa discreta",detail:"Visual exclusivo MRZ \u2022 Cl\u00e1ssico V10 \u2022 linhas baixas \u2022 asa discreta"},
+{id:"car-36",name:"car-36",rarity:"Chevro Camaro Z",price:20,emoji:"\ud83d\ude98",bg:"#e0b52f",color:"#e0b52f",desc:"Muscle car \u2022 cap\u00f4 elevado \u2022 faixa dupla",detail:"Visual exclusivo MRZ \u2022 Muscle car \u2022 cap\u00f4 elevado \u2022 faixa dupla"},
+{id:"car-37",name:"car-37",rarity:"Chevro Corvette C8",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#e9e9e9",color:"#e9e9e9",desc:"Motor central \u2022 traseira larga \u2022 quatro escapes",detail:"Visual exclusivo MRZ \u2022 Motor central \u2022 traseira larga \u2022 quatro escapes"},
+{id:"car-38",name:"car-38",rarity:"Chevro Opala SS",price:30,emoji:"\ud83d\ude98",bg:"#1d2632",color:"#1d2632",desc:"Cl\u00e1ssico brasileiro \u2022 rodas tala larga \u2022 faixa",detail:"Visual exclusivo MRZ \u2022 Cl\u00e1ssico brasileiro \u2022 rodas tala larga \u2022 faixa"},
+{id:"car-39",name:"car-39",rarity:"Chevro Impala 64",price:10,emoji:"\ud83d\ude98",bg:"#6b8d9e",color:"#6b8d9e",desc:"Cl\u00e1ssico retr\u00f4 \u2022 cromados \u2022 carroceria longa",detail:"Visual exclusivo MRZ \u2022 Cl\u00e1ssico retr\u00f4 \u2022 cromados \u2022 carroceria longa"},
+{id:"car-40",name:"car-40",rarity:"Chevro Onix RS",price:10,emoji:"\ud83d\ude97",bg:"#bb2938",color:"#bb2938",desc:"Hatch urbano \u2022 teto preto \u2022 rodas esportivas",detail:"Visual exclusivo MRZ \u2022 Hatch urbano \u2022 teto preto \u2022 rodas esportivas"},
+{id:"car-41",name:"car-41",rarity:"Dodje Charger SRT",price:50,emoji:"\ud83d\ude98",bg:"#272a30",color:"#272a30",desc:"Muscle sedan \u2022 cap\u00f4 scoop \u2022 rodas largas",detail:"Visual exclusivo MRZ \u2022 Muscle sedan \u2022 cap\u00f4 scoop \u2022 rodas largas"},
+{id:"car-42",name:"car-42",rarity:"Dodje Challenger",price:30,emoji:"\ud83d\ude98",bg:"#9a2636",color:"#9a2636",desc:"Muscle cup\u00ea \u2022 faixa central \u2022 traseira quadrada",detail:"Visual exclusivo MRZ \u2022 Muscle cup\u00ea \u2022 faixa central \u2022 traseira quadrada"},
+{id:"car-43",name:"car-43",rarity:"Dodje Viper GTS",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#2765a9",color:"#2765a9",desc:"Esportivo V10 \u2022 cap\u00f4 longo \u2022 faixa dupla",detail:"Visual exclusivo MRZ \u2022 Esportivo V10 \u2022 cap\u00f4 longo \u2022 faixa dupla"},
+{id:"car-44",name:"car-44",rarity:"Dodje Durango S",price:20,emoji:"\ud83d\ude99",bg:"#58616b",color:"#58616b",desc:"SUV muscle \u2022 grade grande \u2022 rodas robustas",detail:"Visual exclusivo MRZ \u2022 SUV muscle \u2022 grade grande \u2022 rodas robustas"},
+{id:"car-45",name:"car-45",rarity:"Dodje Neon R/T",price:10,emoji:"\ud83d\ude97",bg:"#d9dce2",color:"#d9dce2",desc:"Compacto esportivo \u2022 aerof\u00f3lio \u2022 rodas leves",detail:"Visual exclusivo MRZ \u2022 Compacto esportivo \u2022 aerof\u00f3lio \u2022 rodas leves"},
+{id:"car-46",name:"car-46",rarity:"Mclaren 720X",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#ed7b35",color:"#ed7b35",desc:"Supercarro \u2022 portas recortadas \u2022 asa ativa",detail:"Visual exclusivo MRZ \u2022 Supercarro \u2022 portas recortadas \u2022 asa ativa"},
+{id:"car-47",name:"car-47",rarity:"Mclaren P1X",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#e2c34b",color:"#e2c34b",desc:"Hipercarro h\u00edbrido \u2022 cockpit baixo \u2022 difusor",detail:"Visual exclusivo MRZ \u2022 Hipercarro h\u00edbrido \u2022 cockpit baixo \u2022 difusor"},
+{id:"car-48",name:"car-48",rarity:"Mclaren GT-R",price:30,emoji:"\ud83c\udfce\ufe0f",bg:"#b5c5d1",color:"#b5c5d1",desc:"Gran turismo \u2022 cap\u00f4 longo \u2022 rodas aero",detail:"Visual exclusivo MRZ \u2022 Gran turismo \u2022 cap\u00f4 longo \u2022 rodas aero"},
+{id:"car-49",name:"car-49",rarity:"Mclaren Artur-X",price:20,emoji:"\ud83c\udfce\ufe0f",bg:"#42a89a",color:"#42a89a",desc:"Supercarro moderno \u2022 far\u00f3is em L \u2022 linhas fluidas",detail:"Visual exclusivo MRZ \u2022 Supercarro moderno \u2022 far\u00f3is em L \u2022 linhas fluidas"},
+{id:"car-50",name:"car-50",rarity:"Mclaren Senna-R",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#e6e6e6",color:"#e6e6e6",desc:"Pista \u2022 asa enorme \u2022 splitter profundo",detail:"Visual exclusivo MRZ \u2022 Pista \u2022 asa enorme \u2022 splitter profundo"},
+{id:"car-51",name:"car-51",rarity:"Bugat ChironX",price:50,emoji:"\ud83c\udfce\ufe0f",bg:"#3268a8",color:"#3268a8",desc:"Hipercarro \u2022 arco lateral \u2022 grade oval",detail:"Visual exclusivo MRZ \u2022 Hipercarro \u2022 arco lateral \u2022 grade oval"},
+{id:"car-52",name:"car-52",rarity:"Bugat Veyron-R",price:30,emoji:"\ud83c\udfce\ufe0f",bg:"#222b3b",color:"#222b3b",desc:"Cl\u00e1ssico hipercarro \u2022 rodas polidas \u2022 traseira larga",detail:"Visual exclusivo MRZ \u2022 Cl\u00e1ssico hipercarro \u2022 rodas polidas \u2022 traseira larga"},
+{id:"car-53",name:"car-53",rarity:"Subar WRX STI",price:20,emoji:"\ud83d\ude98",bg:"#2871c8",color:"#2871c8",desc:"Rally \u2022 scoop no cap\u00f4 \u2022 asa alta",detail:"Visual exclusivo MRZ \u2022 Rally \u2022 scoop no cap\u00f4 \u2022 asa alta"},
+{id:"car-54",name:"car-54",rarity:"Mitsu Lancer EvoX",price:30,emoji:"\ud83d\ude98",bg:"#e5e8eb",color:"#e5e8eb",desc:"Rally sedan \u2022 cap\u00f4 ventilado \u2022 aerof\u00f3lio",detail:"Visual exclusivo MRZ \u2022 Rally sedan \u2022 cap\u00f4 ventilado \u2022 aerof\u00f3lio"},
+{id:"car-55",name:"car-55",rarity:"Ford Mustang GT",price:10,emoji:"\ud83d\ude98",bg:"#b8323d",color:"#b8323d",desc:"Muscle car \u2022 cap\u00f4 longo \u2022 faixa lateral",detail:"Visual exclusivo MRZ \u2022 Muscle car \u2022 cap\u00f4 longo \u2022 faixa lateral"}
+];
+var motoSkins=[
+{id:"moto-01",name:"moto-01",rarity:"Kawaz Ninja H2",price:50,emoji:"\ud83c\udfcd\ufe0f",bg:"#2caa78",color:"#2caa78",desc:"Superbike \u2022 carenagem angular \u2022 asa aerodin\u00e2mica",detail:"Visual exclusivo MRZ \u2022 Superbike \u2022 carenagem angular \u2022 asa aerodin\u00e2mica"},
+{id:"moto-02",name:"moto-02",rarity:"Kawaz ZX-10R",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#5cbd6d",color:"#5cbd6d",desc:"Superbike \u2022 frente afilada \u2022 escape curto",detail:"Visual exclusivo MRZ \u2022 Superbike \u2022 frente afilada \u2022 escape curto"},
+{id:"moto-03",name:"moto-03",rarity:"Kawaz Z900",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#222a35",color:"#222a35",desc:"Naked \u2022 farol agressivo \u2022 quadro exposto",detail:"Visual exclusivo MRZ \u2022 Naked \u2022 farol agressivo \u2022 quadro exposto"},
+{id:"moto-04",name:"moto-04",rarity:"Kawaz Versys 1000",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#8ca49b",color:"#8ca49b",desc:"Touring \u2022 bolha alta \u2022 malas laterais",detail:"Visual exclusivo MRZ \u2022 Touring \u2022 bolha alta \u2022 malas laterais"},
+{id:"moto-05",name:"moto-05",rarity:"Kawaz Ninja 400",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#39a66b",color:"#39a66b",desc:"Esportiva leve \u2022 carenagem compacta \u2022 rodas pretas",detail:"Visual exclusivo MRZ \u2022 Esportiva leve \u2022 carenagem compacta \u2022 rodas pretas"},
+{id:"moto-06",name:"moto-06",rarity:"Yamha R1M",price:50,emoji:"\ud83c\udfcd\ufe0f",bg:"#d5dbe2",color:"#d5dbe2",desc:"Superbike \u2022 fibra carbono \u2022 suspens\u00e3o dourada",detail:"Visual exclusivo MRZ \u2022 Superbike \u2022 fibra carbono \u2022 suspens\u00e3o dourada"},
+{id:"moto-07",name:"moto-07",rarity:"Yamha R6",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#2872c8",color:"#2872c8",desc:"Esportiva \u2022 rabeta elevada \u2022 farol duplo",detail:"Visual exclusivo MRZ \u2022 Esportiva \u2022 rabeta elevada \u2022 farol duplo"},
+{id:"moto-08",name:"moto-08",rarity:"Yamha MT-09",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#30343c",color:"#30343c",desc:"Hyper naked \u2022 farol rob\u00f3tico \u2022 guid\u00e3o largo",detail:"Visual exclusivo MRZ \u2022 Hyper naked \u2022 farol rob\u00f3tico \u2022 guid\u00e3o largo"},
+{id:"moto-09",name:"moto-09",rarity:"Yamha XJ6",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#b9c5d2",color:"#b9c5d2",desc:"Naked urbana \u2022 tanque musculoso \u2022 escape lateral",detail:"Visual exclusivo MRZ \u2022 Naked urbana \u2022 tanque musculoso \u2022 escape lateral"},
+{id:"moto-10",name:"moto-10",rarity:"Yamha T7 Rally",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#e0d4b2",color:"#e0d4b2",desc:"Adventure \u2022 para-brisa alto \u2022 pneus mistos",detail:"Visual exclusivo MRZ \u2022 Adventure \u2022 para-brisa alto \u2022 pneus mistos"},
+{id:"moto-11",name:"moto-11",rarity:"Honda CBR 1000RR",price:50,emoji:"\ud83c\udfcd\ufe0f",bg:"#d52e3f",color:"#d52e3f",desc:"Fireblade \u2022 carenagem vermelha \u2022 traseira fina",detail:"Visual exclusivo MRZ \u2022 Fireblade \u2022 carenagem vermelha \u2022 traseira fina"},
+{id:"moto-12",name:"moto-12",rarity:"Honda CBR 650R",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#252a31",color:"#252a31",desc:"Esportiva \u2022 farol duplo \u2022 escapamento curto",detail:"Visual exclusivo MRZ \u2022 Esportiva \u2022 farol duplo \u2022 escapamento curto"},
+{id:"moto-13",name:"moto-13",rarity:"Honda CB 650F",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#e8e8e8",color:"#e8e8e8",desc:"Naked \u2022 motor aparente \u2022 tanque largo",detail:"Visual exclusivo MRZ \u2022 Naked \u2022 motor aparente \u2022 tanque largo"},
+{id:"moto-14",name:"moto-14",rarity:"Honda Hornet 750",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#f0a52f",color:"#f0a52f",desc:"Naked \u2022 frente compacta \u2022 rodas esportivas",detail:"Visual exclusivo MRZ \u2022 Naked \u2022 frente compacta \u2022 rodas esportivas"},
+{id:"moto-15",name:"moto-15",rarity:"Honda Africa Twin",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#b52e39",color:"#b52e39",desc:"Adventure \u2022 bolha alta \u2022 protetor lateral",detail:"Visual exclusivo MRZ \u2022 Adventure \u2022 bolha alta \u2022 protetor lateral"},
+{id:"moto-16",name:"moto-16",rarity:"Ducatti Panigale V4",price:50,emoji:"\ud83c\udfcd\ufe0f",bg:"#d52d39",color:"#d52d39",desc:"Superbike italiana \u2022 asa dupla \u2022 monobra\u00e7o",detail:"Visual exclusivo MRZ \u2022 Superbike italiana \u2022 asa dupla \u2022 monobra\u00e7o"},
+{id:"moto-17",name:"moto-17",rarity:"Ducatti Streetfighter",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#292d34",color:"#292d34",desc:"Naked premium \u2022 farol em V \u2022 radiador exposto",detail:"Visual exclusivo MRZ \u2022 Naked premium \u2022 farol em V \u2022 radiador exposto"},
+{id:"moto-18",name:"moto-18",rarity:"Ducatti Monster",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#c52d37",color:"#c52d37",desc:"Naked cl\u00e1ssica \u2022 tanque compacto \u2022 quadro treli\u00e7a",detail:"Visual exclusivo MRZ \u2022 Naked cl\u00e1ssica \u2022 tanque compacto \u2022 quadro treli\u00e7a"},
+{id:"moto-19",name:"moto-19",rarity:"Ducatti Diavel X",price:50,emoji:"\ud83c\udfcd\ufe0f",bg:"#a8aab0",color:"#a8aab0",desc:"Power cruiser \u2022 pneu traseiro largo \u2022 perfil baixo",detail:"Visual exclusivo MRZ \u2022 Power cruiser \u2022 pneu traseiro largo \u2022 perfil baixo"},
+{id:"moto-20",name:"moto-20",rarity:"Ducatti Scrambler",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#d5a65b",color:"#d5a65b",desc:"Retr\u00f4 \u2022 guid\u00e3o alto \u2022 pneus mistos",detail:"Visual exclusivo MRZ \u2022 Retr\u00f4 \u2022 guid\u00e3o alto \u2022 pneus mistos"},
+{id:"moto-21",name:"moto-21",rarity:"Suzuk Hayabusa",price:50,emoji:"\ud83c\udfcd\ufe0f",bg:"#7c8da5",color:"#7c8da5",desc:"Hyperbike \u2022 carenagem longa \u2022 traseira volumosa",detail:"Visual exclusivo MRZ \u2022 Hyperbike \u2022 carenagem longa \u2022 traseira volumosa"},
+{id:"moto-22",name:"moto-22",rarity:"Suzuk GSX-R1000",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#2867b8",color:"#2867b8",desc:"Superbike \u2022 frente pontuda \u2022 escape esportivo",detail:"Visual exclusivo MRZ \u2022 Superbike \u2022 frente pontuda \u2022 escape esportivo"},
+{id:"moto-23",name:"moto-23",rarity:"Suzuk GSX-S750",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#e5e5e5",color:"#e5e5e5",desc:"Naked \u2022 farol angular \u2022 tanque esculpido",detail:"Visual exclusivo MRZ \u2022 Naked \u2022 farol angular \u2022 tanque esculpido"},
+{id:"moto-24",name:"moto-24",rarity:"Suzuk V-Strom",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#c7a64c",color:"#c7a64c",desc:"Touring \u2022 bolha alta \u2022 malas laterais",detail:"Visual exclusivo MRZ \u2022 Touring \u2022 bolha alta \u2022 malas laterais"},
+{id:"moto-25",name:"moto-25",rarity:"Suzuk Katana X",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#b9c1ca",color:"#b9c1ca",desc:"Neo-retr\u00f4 \u2022 farol quadrado \u2022 rabeta curta",detail:"Visual exclusivo MRZ \u2022 Neo-retr\u00f4 \u2022 farol quadrado \u2022 rabeta curta"},
+{id:"moto-26",name:"moto-26",rarity:"BMW S1000RR",price:50,emoji:"\ud83c\udfcd\ufe0f",bg:"#f0f0f0",color:"#f0f0f0",desc:"Superbike \u2022 winglets \u2022 carenagem assim\u00e9trica",detail:"Visual exclusivo MRZ \u2022 Superbike \u2022 winglets \u2022 carenagem assim\u00e9trica"},
+{id:"moto-27",name:"moto-27",rarity:"BMW M1000R",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#2874c9",color:"#2874c9",desc:"Naked premium \u2022 asas laterais \u2022 freios esportivos",detail:"Visual exclusivo MRZ \u2022 Naked premium \u2022 asas laterais \u2022 freios esportivos"},
+{id:"moto-28",name:"moto-28",rarity:"BMW F900R",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#292d36",color:"#292d36",desc:"Naked \u2022 farol LED \u2022 tanque compacto",detail:"Visual exclusivo MRZ \u2022 Naked \u2022 farol LED \u2022 tanque compacto"},
+{id:"moto-29",name:"moto-29",rarity:"BMW R1250 GS",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#d7dce1",color:"#d7dce1",desc:"Adventure \u2022 para-brisa \u2022 protetores laterais",detail:"Visual exclusivo MRZ \u2022 Adventure \u2022 para-brisa \u2022 protetores laterais"},
+{id:"moto-30",name:"moto-30",rarity:"BMW R nineT",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#9d754c",color:"#9d754c",desc:"Roadster retr\u00f4 \u2022 farol redondo \u2022 banco reto",detail:"Visual exclusivo MRZ \u2022 Roadster retr\u00f4 \u2022 farol redondo \u2022 banco reto"},
+{id:"moto-31",name:"moto-31",rarity:"KTM Super Duke",price:50,emoji:"\ud83c\udfcd\ufe0f",bg:"#ed7d25",color:"#ed7d25",desc:"Hyper naked \u2022 quadro laranja \u2022 farol dividido",detail:"Visual exclusivo MRZ \u2022 Hyper naked \u2022 quadro laranja \u2022 farol dividido"},
+{id:"moto-32",name:"moto-32",rarity:"KTM RC 390",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#f07b24",color:"#f07b24",desc:"Esportiva leve \u2022 carenagem de pista \u2022 rabeta alta",detail:"Visual exclusivo MRZ \u2022 Esportiva leve \u2022 carenagem de pista \u2022 rabeta alta"},
+{id:"moto-33",name:"moto-33",rarity:"KTM Adventure 890",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#e5e5e5",color:"#e5e5e5",desc:"Adventure \u2022 bolha alta \u2022 tanque lateral",detail:"Visual exclusivo MRZ \u2022 Adventure \u2022 bolha alta \u2022 tanque lateral"},
+{id:"moto-34",name:"moto-34",rarity:"KTM Duke 390",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#262b32",color:"#262b32",desc:"Naked compacta \u2022 farol agressivo \u2022 quadro exposto",detail:"Visual exclusivo MRZ \u2022 Naked compacta \u2022 farol agressivo \u2022 quadro exposto"},
+{id:"moto-35",name:"moto-35",rarity:"KTM X-Bow Moto",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#c6cbd2",color:"#c6cbd2",desc:"Streetfighter \u2022 linhas angulares \u2022 escape alto",detail:"Visual exclusivo MRZ \u2022 Streetfighter \u2022 linhas angulares \u2022 escape alto"},
+{id:"moto-36",name:"moto-36",rarity:"Aprilia RSV4",price:50,emoji:"\ud83c\udfcd\ufe0f",bg:"#d72d39",color:"#d72d39",desc:"Superbike \u2022 winglets \u2022 carenagem afiada",detail:"Visual exclusivo MRZ \u2022 Superbike \u2022 winglets \u2022 carenagem afiada"},
+{id:"moto-37",name:"moto-37",rarity:"Aprilia Tuono V4",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#282d35",color:"#282d35",desc:"Naked esportiva \u2022 farol triplo \u2022 guid\u00e3o largo",detail:"Visual exclusivo MRZ \u2022 Naked esportiva \u2022 farol triplo \u2022 guid\u00e3o largo"},
+{id:"moto-38",name:"moto-38",rarity:"Triumph Daytona 675",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#d5d8dc",color:"#d5d8dc",desc:"Esportiva brit\u00e2nica \u2022 frente estreita \u2022 rabeta alta",detail:"Visual exclusivo MRZ \u2022 Esportiva brit\u00e2nica \u2022 frente estreita \u2022 rabeta alta"},
+{id:"moto-39",name:"moto-39",rarity:"Triumph Street Triple",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#aeb8c4",color:"#aeb8c4",desc:"Naked \u2022 far\u00f3is duplos \u2022 quadro exposto",detail:"Visual exclusivo MRZ \u2022 Naked \u2022 far\u00f3is duplos \u2022 quadro exposto"},
+{id:"moto-40",name:"moto-40",rarity:"Triumph Bonneville",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#263e4b",color:"#263e4b",desc:"Cl\u00e1ssica \u2022 tanque arredondado \u2022 rodas raiadas",detail:"Visual exclusivo MRZ \u2022 Cl\u00e1ssica \u2022 tanque arredondado \u2022 rodas raiadas"},
+{id:"moto-41",name:"moto-41",rarity:"Harley Fat Boy",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#a6a8ad",color:"#a6a8ad",desc:"Cruiser \u2022 pneus largos \u2022 guid\u00e3o alto",detail:"Visual exclusivo MRZ \u2022 Cruiser \u2022 pneus largos \u2022 guid\u00e3o alto"},
+{id:"moto-42",name:"moto-42",rarity:"Harley Iron 883",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#25282e",color:"#25282e",desc:"Bobber \u2022 banco solo \u2022 visual escurecido",detail:"Visual exclusivo MRZ \u2022 Bobber \u2022 banco solo \u2022 visual escurecido"},
+{id:"moto-43",name:"moto-43",rarity:"Royal Enfield 650",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#6f8a7a",color:"#6f8a7a",desc:"Cl\u00e1ssica \u2022 tanque arredondado \u2022 escape duplo",detail:"Visual exclusivo MRZ \u2022 Cl\u00e1ssica \u2022 tanque arredondado \u2022 escape duplo"},
+{id:"moto-44",name:"moto-44",rarity:"Royal Himalayan",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#c8a36b",color:"#c8a36b",desc:"Adventure \u2022 bolha pequena \u2022 bagageiro",detail:"Visual exclusivo MRZ \u2022 Adventure \u2022 bolha pequena \u2022 bagageiro"},
+{id:"moto-45",name:"moto-45",rarity:"Mv Agusta F4",price:50,emoji:"\ud83c\udfcd\ufe0f",bg:"#c9cbd0",color:"#c9cbd0",desc:"Superbike \u2022 quatro escapes \u2022 carenagem premium",detail:"Visual exclusivo MRZ \u2022 Superbike \u2022 quatro escapes \u2022 carenagem premium"},
+{id:"moto-46",name:"moto-46",rarity:"Benelli TNT 600",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#c73c42",color:"#c73c42",desc:"Naked \u2022 farol compacto \u2022 escapamento lateral",detail:"Visual exclusivo MRZ \u2022 Naked \u2022 farol compacto \u2022 escapamento lateral"},
+{id:"moto-47",name:"moto-47",rarity:"CFMoto 800NK",price:20,emoji:"\ud83c\udfcd\ufe0f",bg:"#267eaa",color:"#267eaa",desc:"Naked moderna \u2022 linhas afiadas \u2022 farol LED",detail:"Visual exclusivo MRZ \u2022 Naked moderna \u2022 linhas afiadas \u2022 farol LED"},
+{id:"moto-48",name:"moto-48",rarity:"Husqvarna Vitpilen",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#d6d8d8",color:"#d6d8d8",desc:"Neo-retr\u00f4 \u2022 tanque angular \u2022 farol circular",detail:"Visual exclusivo MRZ \u2022 Neo-retr\u00f4 \u2022 tanque angular \u2022 farol circular"},
+{id:"moto-49",name:"moto-49",rarity:"Bajaj Dominar 400",price:10,emoji:"\ud83c\udfcd\ufe0f",bg:"#2765a9",color:"#2765a9",desc:"Sport touring \u2022 bolha curta \u2022 tanque robusto",detail:"Visual exclusivo MRZ \u2022 Sport touring \u2022 bolha curta \u2022 tanque robusto"},
+{id:"moto-50",name:"moto-50",rarity:"Indian Scout-R",price:30,emoji:"\ud83c\udfcd\ufe0f",bg:"#a33b3b",color:"#a33b3b",desc:"Cruiser \u2022 perfil baixo \u2022 tanque cl\u00e1ssico",detail:"Visual exclusivo MRZ \u2022 Cruiser \u2022 perfil baixo \u2022 tanque cl\u00e1ssico"}
+];
+var exclusiveSkins=[
+{id:'exclusive-flyght',game:'flight',name:'mrz Eclipse',rarity:'Exclusiva',price:null,emoji:'🌌',bg:'#4b247d'},
+{id:'exclusive-car',game:'car',name:'mrz Phantom GT',rarity:'Exclusiva',price:null,emoji:'🏎️',bg:'#5426a5',color:'#9b6cff'},
+{id:'exclusive-moto',game:'moto',name:'mrz Phantom H2',rarity:'Exclusiva',price:null,emoji:'🏍️',bg:'#5426a5',color:'#9b6cff'}
+];
+
+const RAR={10:'Comum',20:'Rara',30:'Épica',50:'Lendária'};
+[...carSkins,...motoSkins].forEach(s=>{s.name=s.rarity;s.rarity=RAR[s.price]});
+exclusiveSkins.forEach(e=>{if(e.game==='flight')skins.push(e)});
+const SHOP={flight:{list:()=>skins,own:'owned',eq:'equipped'},car:{list:()=>[...carSkins,...exclusiveSkins.filter(e=>e.game==='car')],own:'ownedCar',eq:'equippedCar',first:'car-01'},moto:{list:()=>[...motoSkins,...exclusiveSkins.filter(e=>e.game==='moto')],own:'ownedMoto',eq:'equippedMoto',first:'moto-01'}};
+for(const g of ['car','moto']){let c=SHOP[g];if(!Array.isArray(save[c.own]))save[c.own]=[c.first];if(!save[c.eq])save[c.eq]=c.first}
+let shopTab='flight';
+function pick(g,id){let c=SHOP[g],s=c.list().find(x=>x.id===id);if(!save[c.own].includes(id)){if(!s.price){toast('Só na roleta!');return}if(save.coins<s.price){toast('Moedas insuficientes');return}save.coins-=s.price;save[c.own].push(id)}save[c.eq]=id;persist();updateUI();toast(s.name+' equipada!')}
+function renderShop(){let c=SHOP[shopTab];$('skinGrid').innerHTML=c.list().map(s=>{let o=save[c.own].includes(s.id),e=save[c.eq]===s.id;return `<div class="card sk"><div class="skp" style="background:${s.bg||'#35285a'}">${s.emoji||'🟪'}</div><b>${s.name}</b><small>${s.rarity}</small><button class="btn" ${e||(!o&&!s.price)?'disabled':''} onclick="pick('${shopTab}','${s.id}')">${e?'Equipada':o?'Equipar':s.price?'Comprar 🪙 '+s.price:'Só na roleta'}</button></div>`}).join('');document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x.dataset.s===shopTab))}
+
+const eqSkin=g=>SHOP[g].list().find(x=>x.id===save[SHOP[g].eq])||SHOP[g].list()[0];
+const mc=exclusiveSkins[1];mc.name='McLarem Laranja';mc.rarity='Lendária';mc.price=50;mc.color=mc.bg='#ff7a00';$('exMoto').textContent=exclusiveSkins[2].name+' (moto)';
+const today=()=>new Date().toLocaleDateString('en-CA');
+function daySync(){if(save.spinDate!==today()){save.spinDate=today();save.spinsUsed=0}}
+PRIZES.splice(0,8,['5 🪙','coins',5,.40],['10 🪙','coins',10,.22],['Comum','skin','Comum',.14],['Rara','skin','Rara',.10],['Épica','skin','Épica',.06],['50 🪙','coins',50,.05],['Carro lend.','car','Lendária',.02],['Exclusiva','ex',0,.01]);
+[...$('wheel').querySelectorAll('i')].forEach((e,i)=>e.textContent=PRIZES[i][0]);
+let turn=0;
+function spinWheel(){daySync();if(window.busy)return;if(save.spinsUsed>=3){toast('Volte amanhã!');return}let r=Math.random(),i=0;while(i<7&&r>PRIZES[i][3]){r-=PRIZES[i][3];i++}let [,t,v]=PRIZES[i],res,any=a=>a[Math.floor(Math.random()*a.length)],give=(g,s)=>{save[SHOP[g].own].push(s.id);return 'Você ganhou '+s.name+' ('+s.rarity+')!'},coins=n=>{save.coins+=n;return 'Você ganhou '+n+' moedas!'};
+if(t==='coins')res=coins(v);else if(t==='ex'){let p=exclusiveSkins.filter(e=>!save[SHOP[e.game].own].includes(e.id));if(p.length){let e=any(p);res=give(e.game,e)}else res=coins(100)}else{let g=t==='car'?'car':'flight',p=SHOP[g].list().filter(s=>s.rarity===v&&!save[SHOP[g].own].includes(s.id));res=p.length?give(g,any(p)):coins(20)}
+save.spinsUsed++;persist();window.busy=true;$('spinBtn').disabled=true;$('wheelMessage').textContent='Girando...';turn+=1800+((360-i*45-22.5)-turn%360+360)%360;$('wheel').style.transform=`rotate(${turn}deg)`;setTimeout(()=>{window.busy=false;updateUI();$('wheelMessage').textContent=res;toast(res)},3100)}
+const baseUI=updateUI;updateUI=function(){baseUI();daySync();renderShop();$('spinBtn').disabled=!!window.busy||save.spinsUsed>=3;$('spinStatus').textContent=(3-save.spinsUsed)+' de 3 giros disponíveis hoje';for(const g of ['car','moto']){$(g+'Vehicle').textContent=eqSkin(g).name;drawDrive(driveState[g])}};
+updateUI();
+
+// MRZ 2.0 • Garagem 3D e catálogo refinado
+(()=>{
+const rarityByPrice={10:'Comum',20:'Rara',30:'Épica',50:'Lendária',0:'Exclusiva'};
+const carNames=["WMB M4 Shadow", "WMB M3 Street", "WMB M5 Executive", "WMB M8 Vortex", "Auron GT-R", "Auron RSX", "Veltro 911R", "Veltro Turbo S", "McLarem 720S", "McLarem P1X", "Ferron F8", "Ferron 488 GT", "Lambro V12", "Lambro Avent X", "Bugaro Chiron X", "Bugaro Divo R", "Audax R8 V10", "Audax RS7", "Mercedi C63", "Mercedi AMG GT", "Nissan GTR Nismo X", "Nissan Silvia S15R", "Toyora Supra MK5", "Toyora GR86", "Hondax Civic Type R", "Hondax NSX R", "Ford Mustang Dark", "Ford GT Carbon", "Chevrol Camaro ZL1", "Dodge Charger SRT", "Subaro WRX STI", "Mitsuno Evo X", "Mazora RX-7", "Skyline R35 Neo", "Pagani Zonda R", "Pagani Huayra X", "Koenisegg Jesko R", "Lotus Emira GT", "Porsche 911 GT3R", "Porsche Taycan Turbo", "Aston Vantage V12", "Jaguar F-Type R", "Lexus LFA Neo", "Cadillax CT5 V", "Alfa Giulia QV", "Rimac Nevera X", "Zenvo TSR-S", "Apollo Intensa", "Gumpert Aero GT", "WMB M4 Midnight", "McLarem Solus", "Ferron Daytona SP", "Lambro Revuelto", "Bugaro Bolide", "Auron Hyperion"],motoNames=["Kawaz Ninja H2", "Kawaz ZX-10R", "Kawaz Z900", "Kawaz Versys 1000", "Yamaxa R1M", "Yamaxa MT-09", "Yamaxa R7", "Yamaxa Ténéré 700", "Suzuki GSX-R1000", "Suzuki Hayabusa X", "Suzuki Katana R", "Honda CBR1000RR", "Honda CB650R", "Honda Africa Twin", "Ducax Panigale V4", "Ducax Streetfighter V4", "Ducax Monster SP", "Aprilia RSV4 Factory", "Aprilia Tuono V4", "BMW S1000RR", "BMW M1000R", "BMW R1250 GS", "Triunph Speed Triple", "Triunph Daytona 765", "Harley Iron 883", "Harley Fat Boy", "KTM Super Duke R", "KTM RC 390", "MV Agusta F4", "MV Agusta Brutale", "Benelli TNT 600", "CF Moto 800NK", "Royal Enfield Continental", "Royal Enfield Himalayan", "Indian FTR 1200", "Jawa Perak X", "Bimota Tesi H2", "Norton V4 RR", "Kawaz Ninja ZX-6R", "Kawaz Z H2", "Yamaxa VMAX Neo", "Honda Goldwing Tour", "Suzuki V-Strom 1050", "Ducax Multistrada V4", "BMW R nineT", "KTM Adventure 1290", "Aprilia RS 660", "Triunph Tiger 900", "Harley Sportster S", "Kawaz H2 Carbon"];
+carSkins.forEach((s,i)=>{s.name=carNames[i]||('MRZ Street '+(i+1));s.rarity=rarityByPrice[s.price]||'Comum';s.desc=s.desc||'Esportivo MRZ • pintura metálica';s.detail=s.desc;s.color=s.color||s.bg});
+motoSkins.forEach((s,i)=>{s.name=motoNames[i]||('MRZ Rider '+(i+1));s.rarity=rarityByPrice[s.price]||'Comum';s.desc=s.desc||'Moto MRZ • carenagem esportiva';s.detail=s.desc;s.color=s.color||s.bg});
+let garageType='car',garagePageIndex=0,garageSelected=null;const perPage=8,$g=id=>document.getElementById(id);
+const garageList=()=>SHOP[garageType].list(),garageEq=()=>save[SHOP[garageType].eq];
+function garagePreviewUrl(s){try{return window.thumb3d?window.thumb3d(garageType,s):''}catch(e){return ''}}
+function renderGarage(){
+const list=garageList(),max=Math.max(1,Math.ceil(list.length/perPage));
+if(!garageSelected||!list.some(s=>s.id===garageSelected))garageSelected=garageEq()||SHOP[garageType].first;
+const chosen=list.find(s=>s.id===garageSelected)||list[0],owned=save[SHOP[garageType].own]||[];
+$g('garageCount').textContent=list.length+' modelos';$g('garagePageLabel').textContent=(garagePageIndex+1)+' / '+max;
+$g('garagePrev').disabled=garagePageIndex===0;$g('garageNext').disabled=garagePageIndex>=max-1;
+$g('garageName').textContent=chosen.name;$g('garageDesc').textContent=(chosen.desc||'Visual personalizado MRZ')+' • '+chosen.rarity;
+$g('garageRarity').textContent=chosen.rarity.toUpperCase();
+const isOwned=owned.includes(chosen.id),isEq=garageEq()===chosen.id;
+$g('garageEquip').textContent=isEq?'✓ Equipado':isOwned?'Equipar veículo':'Comprar e equipar • '+chosen.price+' 🪙';
+$g('garageEquip').disabled=!isOwned&&save.coins<chosen.price;
+const mainImg=garagePreviewUrl(chosen);$g('garagePreview').innerHTML=mainImg?'<img alt="Prévia 3D de '+chosen.name+'" src="'+mainImg+'">':'<div class="garage-loading">Prévia 3D indisponível neste navegador.</div>';
+const shown=list.slice(garagePageIndex*perPage,(garagePageIndex+1)*perPage);
+$g('garageGrid').innerHTML=shown.map(s=>{const u=owned.includes(s.id),eq=garageEq()===s.id,src=garagePreviewUrl(s);return `<button class="garage-card ${s.id===garageSelected?'selected':''}" onclick="selectGarageSkin('${s.id}')">${src?`<img loading="lazy" alt="${s.name}" src="${src}">`:'<div class="garage-loading">3D</div>'}<div class="garage-card-info"><b>${s.name}</b><small>${s.rarity} • ${s.price?s.price+' moedas':'Exclusiva'}</small><span class="garage-status">${eq?'✓ EQUIPADA':u?'DESBLOQUEADA':'TOQUE PARA VER'}</span></div></button>`}).join('');
+}
+window.setGarageType=function(type){garageType=type;garagePageIndex=0;garageSelected=garageEq()||SHOP[type].first;$g('garageCarTab').classList.toggle('on',type==='car');$g('garageMotoTab').classList.toggle('on',type==='moto');renderGarage()};
+window.garagePage=function(delta){const max=Math.max(0,Math.ceil(garageList().length/perPage)-1);garagePageIndex=Math.max(0,Math.min(max,garagePageIndex+delta));renderGarage()};
+window.selectGarageSkin=function(id){garageSelected=id;renderGarage()};
+window.equipGarageSelection=function(){const s=garageList().find(x=>x.id===garageSelected);if(!s)return;const c=SHOP[garageType],owned=save[c.own]||[];if(!owned.includes(s.id)){if(!s.price){toast('Essa skin é exclusiva da roleta!');return}if(save.coins<s.price){toast('Moedas insuficientes!');return}save.coins-=s.price;owned.push(s.id);save[c.own]=owned}save[c.eq]=s.id;const label=document.getElementById(garageType+'Vehicle');if(label)label.textContent=s.name;persist();updateUI();renderGarage();toast(s.name+' equipada!')};
+const oldOpenGame=window.openGame;
+window.openGame=function(g){if(g==='garage'){showPage('games');document.querySelectorAll('.gp').forEach(p=>p.classList.toggle('on',p.id==='garageArea'));document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g==='garage'));if(!garageSelected)garageSelected=garageEq()||SHOP[garageType].first;renderGarage();return}oldOpenGame(g)};
+window.setGarageType('car');
+})();
+
+
+
+// Contadores da loja calculados diretamente dos catálogos.
+const _mrzRenderShopCount=renderShop;renderShop=function(){_mrzRenderShopCount();const a=document.querySelector('[data-s=\"car\"]'),b=document.querySelector('[data-s=\"moto\"]');if(a)a.textContent='🚗 Carro ('+SHOP.car.list().length+')';if(b)b.textContent='🏍️ Moto ('+SHOP.moto.list().length+')'};
+
+</script>
+<script>
+// Abas e inventário da loja V12.
+
+let inv=false,invGame='flight';
+const row=document.querySelector('#shop [data-s]').parentNode;
+row.style.gridTemplateColumns='repeat(4,1fr)';
+row.querySelectorAll('[data-s]').forEach(b=>{b.textContent={flight:'🟪 Flyght',car:'🚗 Carro',moto:'🏍️ Moto'}[b.dataset.s];b.onclick=()=>{inv=false;shopTab=b.dataset.s;renderShop()}});
+const ib=document.createElement('button');ib.id='invBtn';ib.textContent='🎒 Inventário';ib.onclick=()=>{inv=true;renderShop()};row.appendChild(ib);
+const sel=document.createElement('div');sel.id='invSel';sel.className='tabs';sel.style.gridTemplateColumns='repeat(3,1fr)';
+[['flight','Flyght'],['car','Carro'],['moto','Moto']].forEach(([k,n])=>{let b=document.createElement('button');b.dataset.i=k;b.textContent='Minhas: '+n;b.onclick=()=>{invGame=k;renderShop()};sel.appendChild(b)});
+row.after(sel);
+const baseShop=renderShop;
+renderShop=function(){if(inv)shopTab=invGame;baseShop();sel.style.display=inv?'grid':'none';ib.classList.toggle('on',inv);sel.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.i===invGame));if(!inv)return;
+row.querySelectorAll('[data-s]').forEach(b=>b.classList.remove('on'));
+const c=SHOP[invGame],cards=[...$('skinGrid').children];let n=0;c.list().forEach((s,i)=>{if(save[c.own].includes(s.id))n++;else cards[i].remove()});
+$('skinGrid').insertAdjacentHTML('afterbegin',`<p id="invInfo">Você tem ${n} de ${c.list().length} skins</p>`)};
+renderShop();
+
+
+</script>
+<script>
+// Renderização das skins do MRZ Flyght (preservada do V12).
+// skins do Flyght desenhadas
+(()=>{const RC={Comum:'#9aa4b8',Rara:'#38bdf8','Épica':'#c084fc','Lendária':'#ffd23f',Exclusiva:'#ff5fd2'};
+window.flyer=(c,s,x,y,k,t)=>{const i=Math.max(0,skins.findIndex(a=>a.id===s.id)),col=s.bg||s.color||'#a855f7',acc=RC[s.rarity]||'#fff',alt=`hsl(${i*47%360} 85% 62%)`,v=i%6,flap=Math.sin(t*.35)*6,fl=8+Math.sin(t*.7)*4;
+c.save();c.translate(x,y);c.scale(k,k);c.lineJoin='round';c.strokeStyle='#0b0618';c.lineWidth=1.5;
+const P=(p,f)=>{c.beginPath();p.forEach((q,n)=>n?c.lineTo(...q):c.moveTo(...q));c.closePath();c.fillStyle=f;c.fill();c.stroke()},O=(x,y,a,b,f)=>{c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fillStyle=f;c.fill();c.stroke()};
+if(s.rarity==='Lendária'||s.rarity==='Exclusiva'){c.shadowColor=acc;c.shadowBlur=16}
+P([[-12,-5],[-18-fl*1.6,0],[-12,5]],s.rarity==='Exclusiva'?`hsl(${t*6%360} 95% 60%)`:acc);
+if(v===0){P([[-4,-3],[-14,-17],[5,-4]],alt);P([[-4,3],[-14,17],[5,4]],alt);P([[-14,-6],[4,-7],[20,0],[4,7],[-14,6]],col);O(6,-1,5,3,'#bff3ff')}
+else if(v===1){P([[-13,-8],[-19,-16],[-3,-8]],acc);P([[-13,8],[-19,16],[-3,8]],acc);P([[-13,-8],[6,-8],[20,0],[6,8],[-13,8]],col);P([[9,-6],[20,0],[9,6]],alt);O(0,0,4.5,4.5,'#bff3ff')}
+else if(v===2){O(2,-5,9,9,'#bff3ff');O(0,2,20,8,col);[-11,0,11].forEach(a=>O(a,3,2.2,2.2,alt))}
+else if(v===3){P([[-10,-10],[9,-10],[14,-4],[14,8],[9,11],[-10,11]],col);O(6,-2,7,3.5,'#111');O(8,-2,2,2,alt);P([[-6,1],[-19,-8-flap],[3,0]],acc);P([[-2,-10],[1,-18],[4,-10]],alt)}
+else if(v===4){P([[-6,-8],[-2,-18],[4,-9]],acc);O(0,1,13,10,col);P([[10,-2],[21,2],[10,5]],'#ffb020');O(6,-4,4,4,'#fff');O(7.5,-4,1.8,1.8,'#111');P([[-2,1],[-17,-7-flap],[-13,7]],alt)}
+else{P([[-13,0],[-2,-14],[17,-5],[17,6],[-2,14]],col);P([[-2,-14],[4,0],[-2,14],[-13,0]],alt);O(9,0,4,4,'#fff')}
+c.restore()};
+drawScene=function(){ctx.clearRect(0,0,560,340);flightSky(ctx,frame);blocks.forEach(b=>{[[0,b.gapY],[b.gapY+112,228-b.gapY]].forEach(([y,h])=>{let g=ctx.createLinearGradient(b.x,0,b.x+48,0);g.addColorStop(0,'#6d3ff0');g.addColorStop(1,'#1c0f45');ctx.fillStyle=g;ctx.fillRect(b.x,y,48,h);ctx.fillStyle='#ffe9a8';for(let wy=y+8;wy<y+h-10;wy+=16)for(let wx=8;wx<40;wx+=13)if((wy+wx)%3)ctx.fillRect(b.x+wx,wy,6,8)});ctx.fillStyle='#ff5fd2';ctx.fillRect(b.x-4,b.gapY-6,56,6);ctx.fillRect(b.x-4,b.gapY+112,56,6)});flyer(ctx,skins.find(s=>s.id===save.equipped)||skins[0],player.x,player.y,1.05,frame)};
+const ft={},fthumb=s=>{if(!ft[s.id]){let c=document.createElement('canvas');c.width=144;c.height=108;let x=c.getContext('2d');x.fillStyle='#1d0f42';x.fillRect(0,0,144,108);flyer(x,s,80,54,2.3,3);ft[s.id]=c.toDataURL()}return ft[s.id]},img=u=>`<img src="${u}" style="width:100%;display:block;border-radius:14px">`;
+const shop0=renderShop;renderShop=function(){shop0();const g=$('flightSkinGrid');if(g)g.innerHTML=skins.filter(s=>save.owned.includes(s.id)).map(s=>`<button class="card sk" style="color:#fff" onclick="pick('flight','${s.id}')">${img(fthumb(s))}<b>${s.name}</b><small>${save.equipped===s.id?'Equipada ✓':'Equipar'}</small></button>`).join('');
+if(!$('shop').classList.contains('active'))return;const c=SHOP[shopTab],list=c.list().filter(s=>!inv||save[c.own].includes(s.id)),f=shopTab==='flight'?fthumb:window.thumb3d&&(s=>thumb3d(shopTab,s));if(f)$('skinGrid').querySelectorAll('.sk .skp').forEach((el,i)=>{el.style.padding=0;el.innerHTML=img(f(list[i]))})};
+const sp=showPage;showPage=function(p){sp(p);if(p==='shop')renderShop()}})();
+
+
+
+</script>
+<script>
+// Configuração comum do WebGLRenderer V12.
+(()=>{window.MRZRenderer={configure(renderer,w,h){renderer.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));renderer.setSize(w,h,false);renderer.outputColorSpace=renderer.outputColorSpace||undefined;return renderer}}})();
+
+</script>
+<script>
+// mrz Input V14 — pointer capture, teclado, perda de foco e pausa.
+(()=>{const map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'gas',ArrowDown:'brake',a:'left',d:'right',w:'gas',s:'brake'};let states=null,installed=false;function clear(){if(!states)return;Object.values(states).forEach(s=>{if(s&&s.keys)Object.keys(s.keys).forEach(k=>s.keys[k]=false)})}
+ function install(ds){states=ds;if(installed)return;installed=true;document.querySelectorAll('.drive-controls [data-drive]').forEach(btn=>{const key=btn.dataset.drive,type=btn.closest('#driveMotoArea')?'moto':'car';let pid=null;const down=e=>{e.preventDefault();pid=e.pointerId;try{btn.setPointerCapture(pid)}catch(_){}const st=states[type];if(st&&st.running)st.keys[key]=true;if(key==='brake'&&window.MRZAudio)window.MRZAudio.brake()};const up=e=>{if(e&&e.cancelable)e.preventDefault();const st=states&&states[type];if(st)st.keys[key]=false;try{if(pid!==null&&btn.hasPointerCapture(pid))btn.releasePointerCapture(pid)}catch(_){}pid=null};btn.addEventListener('pointerdown',down,{passive:false});['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(n=>btn.addEventListener(n,up));btn.addEventListener('contextmenu',e=>e.preventDefault())});document.addEventListener('keydown',e=>{const k=map[e.key];if(!k||!states)return;Object.values(states).forEach(s=>{if(s&&s.running)s.keys[k]=true});e.preventDefault()});document.addEventListener('keyup',e=>{const k=map[e.key];if(!k||!states)return;Object.values(states).forEach(s=>{if(s)s.keys[k]=false})});window.addEventListener('blur',clear);document.addEventListener('visibilitychange',()=>{if(document.hidden){clear();if(window.MRZ3DDrive)window.MRZ3DDrive.pause()}})}
+ window.MRZInput={install,clear};})();
+</script>
+<script>
+// mrz Audio V14 — síntese Web Audio com perfis de carro e moto.
+(()=>{
+ let ctx=null,master=null,osc=[],gains=[],muted=localStorage.getItem('mrzMuted')==='1',started=false,lastGear=0,lastSpeed=0,lastBrake=false,profile='v12',lastBackfire=0;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ const profiles={v12:{base:42,cyl:12,shape:'sawtooth',volume:.20},four:{base:30,cyl:4,shape:'triangle',volume:.16},turbo:{base:36,cyl:4,shape:'sawtooth',volume:.19},bike:{base:58,cyl:4,shape:'sawtooth',volume:.17}};
+ function start(type='car'){if(!AC)return false;profile=type==='moto'?'bike':(type==='car'?'v12':type);if(!profiles[profile])profile='v12';if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=muted?0:profiles[profile].volume;master.connect(ctx.destination);for(let i=0;i<12;i++){const o=ctx.createOscillator(),g=ctx.createGain();o.type=profiles[profile].shape;o.frequency.value=55*(i+1);g.gain.value=0;o.connect(g);g.connect(master);o.start();osc.push(o);gains.push(g)}}if(ctx.state==='suspended')ctx.resume();started=true;return true}
+ function setProfile(type,vehicle=''){const n=String(vehicle).toLowerCase();profile=type==='moto'?'bike':(/hatch|street|compact|civic|golf|rs3/.test(n)?'turbo':(/sedan|sedã|suv|four|4 cilindros/.test(n)?'four':'v12'))}
+ function update(st){if(!started||!ctx||ctx.state!=='running')return;const pr=profiles[profile]||profiles.v12,speed=Math.max(0,Number(st.v)||0),keys=st.keys||{},max=profile==='bike'?1.15:1,gear=Math.min(6,Math.floor(speed/.13)+1),frac=speed/.13-(gear-1),rpm=Math.min(profile==='bike'?14500:8500,900+(gear===1?frac:.45+.55*frac)*(profile==='bike'?10500:6800)),throttle=keys.gas?1:keys.brake?.05:.48;
+  if(keys.brake&&!lastBrake)brake();lastBrake=!!keys.brake;
+  osc.forEach((o,i)=>{const active=i<pr.cyl;const harmonic=(i+1);o.frequency.setTargetAtTime((rpm/60)*harmonic*(profile==='bike'?1.12:1),ctx.currentTime,.045);gains[i].gain.setTargetAtTime(active?(1/harmonic**1.25)*(.025+throttle*.075+speed*.035):0,ctx.currentTime,.06)});
+  if(gear!==lastGear&&lastGear&&Math.abs(speed-lastSpeed)>.025)blip(gear>lastGear?1.16:.82,.09);lastGear=gear;
+  if(lastSpeed-speed>.16&&speed>.15&&performance.now()-lastBackfire>500){backfire();lastBackfire=performance.now()}lastSpeed=speed;
+ }
+ function blip(mult=1,dur=.1){if(!ctx||!started)return;osc.forEach(o=>o.frequency.setTargetAtTime(o.frequency.value*mult,ctx.currentTime,.012));setTimeout(()=>{if(ctx&&started)osc.forEach((o,i)=>o.frequency.setTargetAtTime((profiles[profile].base/60)*(i+1),ctx.currentTime,.07))},dur*1000)}
+ function noise(freq,dur,vol){if(!ctx||!started||ctx.state!=='running')return;const n=ctx.createBufferSource(),b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*dur),ctx.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length)**2;n.buffer=b;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=freq;const g=ctx.createGain();g.gain.value=vol;n.connect(f);f.connect(g);g.connect(master);n.start();n.stop(ctx.currentTime+dur)}
+ function backfire(){noise(1350,.13,.12)}function hit(){noise(260,.38,.36);blip(.42,.16)}function brake(){noise(850,.1,.045)}function skid(){noise(520,.16,.035)}
+ function toggle(){muted=!muted;localStorage.setItem('mrzMuted',muted?'1':'0');if(master&&ctx)master.gain.setTargetAtTime(muted?0:(profiles[profile].volume),ctx.currentTime,.04);return muted}
+ function stop(){started=false;lastGear=0;lastSpeed=0;lastBrake=false;if(ctx&&ctx.state==='running')ctx.suspend()}
+ window.MRZAudio={start,update,hit,brake,skid,toggle,stop,setProfile,get muted(){return muted},get started(){return started}};
+})();
+</script>
+<script>
+// MRZ CrashFX — física visual com pools reutilizáveis e descarte controlado.
+(()=>{
+ const debrisPool=[],sparkPool=[],smokePool=[],glassPool=[];let active=false,raf=0;
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ function particlePool(scene,T,pool,count,kind){while(pool.length<count){const geo=kind==='spark'?new T.SphereGeometry(.045,6,5):new T.SphereGeometry(.22,7,6);const mat=new T.MeshBasicMaterial({color:kind==='spark'?'#ffd36a':'#777482',transparent:true,opacity:kind==='spark'?1:.38,depthWrite:false});const mesh=new T.Mesh(geo,mat);mesh.visible=false;scene.add(mesh);pool.push({mesh,life:0,velocity:new T.Vector3(),kind})}return pool}
+ function run({st,origin,scene,renderer,camera,THREE:T,render,random}){
+  if(!origin||active)return;active=true;cancelAnimationFrame(raf);const impact=Math.max(.18,Math.min(1.5,st.v||.5));const intensity=Math.min(1,impact/1.1);const started=performance.now();const debris=[],particles=[];origin.updateMatrixWorld(true);
+  const pieces=[];origin.traverse(o=>{if(o.isMesh&&o.geometry){const q=o.position;let label='painel';if(o.geometry.type==='CylinderGeometry')label='roda';else if(Math.abs(q.x)>1.35&&q.y>1.0)label='espelho';else if(q.y>.9&&q.z<-.65)label='capô';else if(Math.abs(q.x)>.72&&q.y>.5)label='porta';else if(q.z>2.15||q.z< -2.15)label='para-choque';else if(q.y>1.12)label='vidro';o.userData=o.userData||{};o.userData.mrzPart=label;o.name='mrz-'+label;pieces.push(o)}});
+  const maxPieces=Math.min(40,pieces.length,Math.max(5,Math.round(5+intensity*pieces.length)));
+  const glassCount=Math.round(4+intensity*16);while(glassPool.length<glassCount){const g=new T.Mesh(new T.TetrahedronGeometry(.09,0),new T.MeshPhysicalMaterial({color:'#b9e8ff',metalness:.15,roughness:.08,transparent:true,opacity:.82,emissive:'#7dd3fc',emissiveIntensity:.18}));scene.add(g);glassPool.push(g)}glassPool.forEach((g,i)=>{g.visible=i<glassCount;if(i<glassCount){g.position.set(st.px+rnd(-1.2,1.2),rnd(.6,1.8),st.pz+rnd(-1.2,1.2));g.rotation.set(rnd(0,6),rnd(0,6),rnd(0,6))}});
+  pieces.slice(0,maxPieces).forEach((o,i)=>{let d=debrisPool[i];if(!d){d=new T.Mesh();scene.add(d);debrisPool[i]=d}const p=new T.Vector3(),q=new T.Quaternion(),s=new T.Vector3();o.matrixWorld.decompose(p,q,s);if(d.geometry)d.geometry.dispose();if(d.material){if(Array.isArray(d.material))d.material.forEach(m=>m.dispose());else d.material.dispose()}d.geometry=o.geometry.clone();d.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();d.position.copy(p);d.quaternion.copy(q);d.scale.copy(s);d.visible=true;const v=new T.Vector3(rnd(-.18,.18)*impact,rnd(.08,.25)*impact,rnd(-.18,.18)*impact);debris.push({mesh:d,v,spin:new T.Vector3(rnd(-.16,.16),rnd(-.16,.16),rnd(-.16,.16)),bounce:rnd(.28,.48),friction:rnd(.965,.988),radius:o.geometry.type==='CylinderGeometry'?.42:.34,part:o.userData.mrzPart||'painel'})});
+  origin.visible=false;const sparks=particlePool(scene,T,sparkPool,Math.round(18+intensity*54),'spark');const smoke=particlePool(scene,T,smokePool,Math.round(8+intensity*18),'smoke');
+  sparks.slice(0,Math.round(18+intensity*54)).forEach(p=>{p.mesh.visible=true;p.mesh.position.set(st.px+rnd(-.7,.7),rnd(.45,1.8),st.pz+rnd(-.7,.7));p.velocity.set(rnd(-.42,.42)*impact,rnd(.16,.55)*impact,rnd(-.42,.42)*impact);p.life=35+Math.random()*30;particles.push(p)});
+  smoke.slice(0,Math.round(8+intensity*18)).forEach(p=>{p.mesh.visible=true;p.mesh.position.set(st.px+rnd(-1,1),rnd(.5,1.4),st.pz+rnd(-1,1));p.velocity.set(rnd(-.025,.025),rnd(.018,.045),rnd(-.025,.025));p.life=70+Math.random()*35;particles.push(p)});
+  st.running=false;const ctx=st.ctx;let last=started;
+  function frame(now){const elapsed=now-started,dt=Math.min(2,(now-last)/16.67||1)*(elapsed<620?.42:1);last=now;if(elapsed>3100){debris.forEach(d=>d.mesh.visible=false);particles.forEach(p=>p.mesh.visible=false);glassPool.forEach(g=>g.visible=false);origin.visible=true;ctx.clearRect(0,0,560,880);ctx.drawImage(renderer.domElement,0,0,renderer.domElement.width,renderer.domElement.height,0,0,560,880);ctx.fillStyle='#fff';ctx.font='bold 17px system-ui';ctx.textAlign='center';ctx.fillText('Impacto! Toque em Começar para reiniciar',280,115);active=false;return}
+   debris.forEach(d=>{const m=d.mesh;m.position.addScaledVector(d.v,dt);d.v.y-=.012*dt;if(m.position.y<d.radius*.35){m.position.y=d.radius*.35;if(d.v.y<-.035)d.v.y=-d.v.y*d.bounce;else d.v.y=0;d.v.x*=d.friction;d.v.z*=d.friction;d.spin.multiplyScalar(.94)}m.rotation.x+=d.spin.x*dt;m.rotation.y+=d.spin.y*dt;m.rotation.z+=d.spin.z*dt});
+   for(let i=0;i<debris.length;i++)for(let j=i+1;j<debris.length;j++){const a=debris[i],b=debris[j],delta=a.mesh.position.clone().sub(b.mesh.position),dist=delta.length(),min=a.radius+b.radius;if(dist>0&&dist<min){delta.multiplyScalar(1/dist);const push=(min-dist)*.5;a.mesh.position.addScaledVector(delta,push);b.mesh.position.addScaledVector(delta,-push);const rel=a.v.clone().sub(b.v).dot(delta);if(rel<0){a.v.addScaledVector(delta,-rel*.42);b.v.addScaledVector(delta,rel*.42)}}}
+   particles.forEach(p=>{if(p.life<=0){p.mesh.visible=false;return}p.life-=dt;p.mesh.position.addScaledVector(p.velocity,dt);if(p.kind==='spark'){p.velocity.y-=.018*dt;p.mesh.scale.multiplyScalar(.985)}else{p.velocity.y+=.0005*dt;p.mesh.scale.multiplyScalar(1.012);p.mesh.material.opacity=Math.max(0,p.life/100*.38)}});
+   camera.position.set(st.px+Math.sin(st.h)*10+rnd(-1,1)*intensity*(1-elapsed/900),4.8,st.pz+Math.cos(st.h)*10);camera.lookAt(st.px,1,st.pz);render();const shake=elapsed<850?intensity*(1-elapsed/850)*9:0;ctx.save();ctx.clearRect(0,0,560,880);ctx.translate(rnd(-shake,shake),rnd(-shake,shake));ctx.drawImage(renderer.domElement,0,0,renderer.domElement.width,renderer.domElement.height,0,0,560,880);if(elapsed<170){ctx.fillStyle='rgba(255,245,220,'+((1-elapsed/170)*.7)+')';ctx.fillRect(0,0,560,880)}ctx.restore();ctx.save();ctx.fillStyle='#fff';ctx.font='900 34px system-ui';ctx.textAlign='center';ctx.shadowColor='#ff8a35';ctx.shadowBlur=18;ctx.fillText('COLISÃO!',280,94);ctx.restore();raf=requestAnimationFrame(frame)}
+  raf=requestAnimationFrame(frame);
+ }
+ let alvo=null;window.MRZCrash={run(o){if(!active)alvo=o.origin;run(o)},reset(){cancelAnimationFrame(raf);if(alvo)alvo.visible=true;debrisPool.forEach(m=>m.visible=false);sparkPool.forEach(p=>p.mesh.visible=false);smokePool.forEach(p=>p.mesh.visible=false);glassPool.forEach(m=>m.visible=false);active=false},dispose(){cancelAnimationFrame(raf);[...sparkPool,...smokePool].forEach(p=>{const m=p.mesh;if(m.geometry)m.geometry.dispose();if(m.material&&m.material.dispose)m.material.dispose()});glassPool.forEach(m=>{m.geometry.dispose();m.material.dispose()});debrisPool.forEach(m=>{m.visible=false;if(m.parent)m.parent.remove(m);if(m.geometry)m.geometry.dispose();if(m.material){if(Array.isArray(m.material))m.material.forEach(x=>x.dispose());else m.material.dispose()}m.geometry=null;m.material=null});debrisPool.length=0;sparkPool.length=smokePool.length=glassPool.length=0;active=false}};
+})();
+
+</script>
+<script>
+// Física comum: inércia, freio até parar, direção suave sem puxar para os eixos.
+window.MRZPhysics=(st,dt,k,p)=>{const v0=st.v||0;let v=v0;
+ if(k.brake)v-=p.brake*dt;else if(k.gas)v+=p.acc*(1-.65*Math.pow(v/p.max,2))*dt;else v-=(p.drag*(.35+v))*dt;
+ st.v=v=Math.max(0,Math.min(p.max,v));
+ const turn=(k.left?1:0)-(k.right?1:0);st.steer=(st.steer||0)+(turn-(st.steer||0))*(1-Math.pow(p.bike?.7:.76,dt));
+ st.h+=st.steer*p.turn*Math.min(1,v/.14)*(1-.38*v/p.max)*dt;
+ if(!turn){const q=Math.PI/2,d=Math.round(st.h/q)*q-st.h;if(Math.abs(d)<.09)st.h+=d*.025*Math.min(1,v*4)*dt}
+ const ease=1-Math.pow(.86,dt),acc=(v-v0)/Math.max(dt,.01);
+ st.pitch=(st.pitch||0)+(Math.max(-.055,Math.min(.035,acc*4))-(st.pitch||0))*ease;
+ st.bodyRoll=p.bike?0:st.steer*.085*v/p.max;
+ st.leanAngle=p.bike?st.steer*.62*Math.min(1,v/(p.max*.7)):0};
+// MRZ Drive Car — física específica de carro e entrada do jogo.
+(()=>{const config={type:'car',vehicle:'BMW M4',turnScale:1,lean:false};
+ function update(st,dt,k){window.MRZPhysics(st,dt,k,{max:.72,acc:.0055,brake:.014,drag:.0028,turn:.036})}
+ window.MRZCarGame={config,update,start(){if(window.MRZ3DDrive)window.MRZ3DDrive.start('car')},getState(){return window.MRZ3DDrive&&window.MRZ3DDrive.state?window.MRZ3DDrive.state('car'):null}};
+})();
+
+</script>
+<script>
+// MRZ Drive Moto — física específica de moto, inclinação e entrada do jogo.
+(()=>{const config={type:'moto',vehicle:'Kawasaki Ninja H2',turnScale:1.18,lean:true};
+ function update(st,dt,k){const up=k.wheelie&&st.v>.08;st.wheelie=(st.wheelie||0)+((up?.62:0)-(st.wheelie||0))*(1-Math.pow(up?.9:.82,dt));window.MRZPhysics(st,dt,k.wheelie?{...k,gas:!k.brake,left:k.left,right:k.right}:k,{max:.86,acc:.0085,brake:.017,drag:.003,turn:.043,bike:true})}
+ window.MRZMotoGame={config,update,start(){if(window.MRZ3DDrive)window.MRZ3DDrive.start('moto')},getState(){return window.MRZ3DDrive&&window.MRZ3DDrive.state?window.MRZ3DDrive.state('moto'):null}};
+})();
+
+</script>
+<script>
+// Motor 3D V12: cidade InstancedMesh, veículos, trânsito, chuva, moedas e fumaça.
+// cidade 3D aberta
+(()=>{if(!window.THREE)return;const T=THREE;let R;try{R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})}catch(e){return}
+R.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));R.setSize(560,880);if(window.MRZRenderer)window.MRZRenderer.configure(R,560,880);R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.outputEncoding=T.sRGBEncoding;
+const PI=Math.PI,rnd=(a,b)=>a+Math.random()*(b-a),M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.4,metalness:.5,...o}),G=c=>new T.MeshBasicMaterial({color:c,toneMapped:false}),B=(w,h,d)=>new T.BoxGeometry(w,h,d),C=(r,h,n=24)=>new T.CylinderGeometry(r,r,h,n),add=(p,g,m,x=0,y=0,z=0)=>{let o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
+const es=new T.Scene();es.background=new T.Color('#1a2148');[['#ffd9a0',-9,4,0],['#9cc0ff',9,5,-4],['#ff4fd0',0,3,9],['#ffffff',0,10,0],['#ffffff',-6,7,-7]].forEach(([c,x,y,z])=>add(es,B(6,2,6),G(c),x,y,z));
+[[-7,3,0,.3,.7,16],[7,2.2,0,.3,.4,16],[0,7,0,2.5,.2,18],[0,1,-9,14,.35,.3]].forEach(([x,y,z,w,h,d])=>add(es,B(w,h,d),G('#ffffff'),x,y,z));
+const env=new T.PMREMGenerator(R).fromScene(es,.04).texture;
+const paint=c=>new T.MeshPhysicalMaterial({color:c,metalness:.7,roughness:.2,clearcoat:1,clearcoatRoughness:.05,envMap:env,envMapIntensity:1.7});
+const black=M('#07070a',{roughness:.75,metalness:.2}),carbon=M('#1a1a22',{roughness:.3,envMap:env}),glass=M('#16243d',{roughness:.05,metalness:.3,transparent:true,opacity:.65,depthWrite:false,envMap:env,envMapIntensity:2.4}),chrome=M('#dfe5f2',{metalness:1,roughness:.15,envMap:env}),red=G('#ff2038'),white=G('#f4f8ff');
+const tex=(w,h,f)=>{let c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.anisotropy=8;return t};
+const halo=tex(64,64,x=>{let g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,64,64)});
+const under=(p,col,w,l)=>{if(col)add(p,new T.PlaneGeometry(w,l),new T.MeshBasicMaterial({color:col,map:halo,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),0,.3,0).rotation.x=-PI/2};
+// perfil lateral: +x é a frente do veículo, que aponta para -z
+function solid(p,pts,w,mat,x=0,y=0){let s=new T.Shape();pts.forEach(([a,b,c,d],i)=>!i?s.moveTo(a,b):c===undefined?s.lineTo(a,b):s.quadraticCurveTo(c,d,a,b));let g=new T.ExtrudeGeometry(s,{depth:w,bevelEnabled:true,bevelSize:.07,bevelThickness:.12,bevelSegments:4,curveSegments:14});g.translate(0,0,-w/2);g.rotateY(PI/2);return add(p,g,mat,x,y,0)}
+const borracha=M('#0b0b0d',{roughness:.9,metalness:0}),aco=M('#8d929c',{metalness:.95,roughness:.3,envMap:env}),ouro=M('#d4a32a',{metalness:.95,roughness:.22,envMap:env});
+const led=(cor,i)=>new T.MeshStandardMaterial({color:cor,emissive:cor,emissiveIntensity:i}),farol=led('#e0f2fe',1.8),lanterna=led('#ff1f3d',2.2);
+function cano(p,a,b,r,m){const A=new T.Vector3(...a),Bv=new T.Vector3(...b),d=Bv.clone().sub(A),o=add(p,C(r,d.length(),8),m);o.position.copy(A).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o}
+function wheel(p,x,y,z,r,rim,det,larg=.34,pinca){let w=new T.Group();w.userData.wheel=true;w.position.set(x,y,z);p.add(w);
+const pneu=add(w,new T.TorusGeometry(r*.8,r*.2,det?12:6,det?32:16),borracha);pneu.rotation.y=PI/2;pneu.scale.z=larg/(r*.4);
+add(w,new T.TorusGeometry(r*.62,r*.055,8,det?32:14),rim).rotation.y=PI/2;add(w,C(r*.15,larg*.95,12),rim).rotation.z=PI/2;
+for(let i=0;i<5;i++)for(const k of det?[-.09,.09]:[0]){const a=i*PI*.4+k;const sp=add(w,B(larg*.8,r*.5,r*.07),rim,0,Math.cos(a)*r*.36,Math.sin(a)*r*.36);sp.rotation.x=a}
+if(det){add(w,C(r*.48,.05,24),aco).rotation.z=PI/2;for(let i=0;i<12;i++){const a=i*PI/6,s2=x>0?1:-1;add(w,C(r*.035,.07,6),black,0,Math.cos(a)*r*.38,Math.sin(a)*r*.38).rotation.z=PI/2}
+add(p,B(larg*.7,r*.28,r*.45),pinca||red,x,y+r*.2,z+r*.36)}}
+// superfície curva: seções suavizadas ao longo do comprimento, com recorte das rodas
+const SEC=[[0,0],[.7,0],[.93,.05],[1,.24],[.985,.5],[1,.66],[.95,.8],[.82,.91],[.55,.975],[0,1]],
+SECV=[[0,0],[1,0],[.98,.22],[.9,.55],[.79,.82],[.6,.95],[.3,.99],[0,1]];
+function loft(p,est,mat,sec=SEC,arcos=null,x0=0){const ring=sec.concat(sec.slice(1,-1).reverse().map(([x,y])=>[-x,y])),N=ring.length,K=(est.length-1)*9,pos=[],idx=[];
+const cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
+for(let i=0;i<=K;i++){const u=i/9,n=Math.min(est.length-2,u|0),t=u-n,v=[0,1,2,3].map(k=>cr(...[n-1,n,n+1,n+2].map(j=>est[Math.max(0,Math.min(est.length-1,j))][k]),t)),[z,hw,y0,y1]=v;
+for(const[fx,fy]of ring){let y=y0+(y1-y0)*fy;if(arcos&&Math.abs(fx)>.6)for(const za of arcos){const d=Math.abs(z-za);if(d<.57)y=Math.max(y,.47+Math.sqrt(.3249-d*d)+fy*.09)}pos.push(x0+fx*hw,y,z)}}
+for(let i=0;i<K;i++)for(let j=0;j<N;j++){const a=i*N+j,b=i*N+(j+1)%N;idx.push(a,b,a+N,b,b+N,a+N)}
+for(const[i,fim]of[[0,0],[K,1]]){const base=pos.length/3;let cy=0;for(let j=0;j<N;j++){const o=(i*N+j)*3;pos.push(pos[o],pos[o+1],pos[o+2]);cy+=pos[o+1]/N}pos.push(x0,cy,pos[i*N*3+2]);for(let j=0;j<N;j++){const a=base+j,b=base+(j+1)%N;fim?idx.push(base+N,a,b):idx.push(base+N,b,a)}}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));const uv=[];for(let i=0;i<pos.length;i+=3)uv.push(pos[i+2],pos[i+1]);g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return add(p,g,mat)}
+const LZ=[-2.45,-2.25,-1.45,-.7,.2,1.42,2.1,2.43],LW=[.68,.9,1.05,.99,.97,1.08,1.01,.8],
+LH=[[.66,.8,.96,1.04,1.06,1.13,1.11,.99],[.55,.66,.86,.96,1.02,1.17,1.12,.98],[.82,.94,1.03,1.08,1.08,1.11,1.08,.98]],LB=[.4,.33,.3,.3,.3,.3,.36,.48];
+const BODY=[[[-2.25,.36],[2.2,.36],[2.36,.62,2.42,.4],[1,.96,2.1,.9],[.6,1.02],[-1.7,1.08],[-2.3,.9,-2.32,1.1]],[[-2.2,.32],[2.2,.32],[2.42,.48],[1.1,.84,2,.62],[-.6,.98],[-1.9,1.08,-1.2,1.1],[-2.3,.85]],[[-2.2,.38],[2.25,.38],[2.34,.74],[1,.98,2.1,.96],[-1.6,1.05],[-2.25,.98],[-2.3,.7]]],
+CAB=[[[1,.98],[.15,1.54,.6,1.45],[-.7,1.52,-.3,1.62],[-1.7,1.05,-1.2,1.45]],[[1.2,.82],[0,1.38,.55,1.3],[-.6,1.34,-.3,1.45],[-1.7,1.02,-1.1,1.27]],[[.95,.98],[.25,1.52],[-.85,1.52,-.3,1.6],[-1.45,1.04]]];
+function car(col,v=0,neonCol,category='coupe',det=false){let c=new T.Group(),m=paint(col),cats=['hatch','sedan','coupe','fastback','suv','supercar','muscle','hypercar'],ci=Math.max(0,cats.indexOf(category)),a=[0,1,0,1,2,2,0,2][ci],rim=v%2?chrome:carbon,q=CAB[a];
+const proportions=[ [1,.96,1],[1.08,1.02,1.08],[1,.94,.98],[1.12,.98,1.06],[1.18,1.22,1.16],[.94,.84,.92],[1.16,1.04,1.12],[.98,.82,.96] ][ci];
+if(det){const top=LH[a],est=LZ.map((z,i)=>[z,LW[i],LB[i],top[i]]);loft(c,est,m,SEC,[-1.45,1.42]);
+const[f,tf,tr,bk]=q.map(n=>[-n[0],n[1]]),mz=(tf[0]+tr[0])/2,my=Math.max(tf[1],tr[1])+.04;
+loft(c,[[f[0]-.12,.82,.9,f[1]],[tf[0],.77,.92,tf[1]],[mz,.77,.94,my],[tr[0],.74,.94,tr[1]],[bk[0]+.12,.76,.92,bk[1]]],glass,SECV);
+loft(c,[[tf[0],.5,tf[1]-.08,tf[1]+.012],[mz,.52,my-.08,my+.015],[tr[0],.47,tr[1]-.08,tr[1]+.012]],v%4===1?carbon:m);
+[-1,1].forEach(l=>{cano(c,[l*.8,f[1],f[0]],[l*.6,tf[1]-.03,tf[0]],.035,m);cano(c,[l*.76,bk[1],bk[0]],[l*.58,tr[1]-.03,tr[0]],.055,m);add(c,B(.012,.5,.02),black,l*1.03,.72,-.55);add(c,B(.012,.5,.02),black,l*1.03,.72,.62);add(c,B(.06,.14,1.9),carbon,l*.99,.36,0)})}
+else{solid(c,BODY[a],1.85,m);solid(c,q,1.42,glass);solid(c,[[q[1][0],q[1][1]-.04],[q[2][0],q[2][1]-.04],[q[2][0]-.1,q[2][1]+.05],[q[1][0]-.05,q[1][1]+.05]],1.36,v%4===1?carbon:m)}
+if(v%4===2&&!det)[-.3,.3].forEach(x=>solid(c,BODY[a],.18,v%8===2?white:black,x,.02).scale.z=1.006);
+add(c,B(2.14,.16,2.2),carbon,0,.4);add(c,B(1.95,.07,.5),carbon,0,.31,-2.25);add(c,B(1.7,.22,.3),black,0,.44,2.24);add(c,B(1.1,.18,.2),black,0,.52,-2.35);
+[-.62,.62].forEach(x=>{add(c,B(.46,.09,.3),farol,x,a===1?.62:.7,-2.31);if(v%2)[-.16,.16].forEach(d=>add(c,new T.RingGeometry(.07,.13,20),red,x+d,.82,2.43));else add(c,B(.54,.11,.1),red,x,.84,2.37);add(c,B(.32,.17,.25),m,x*1.75,1.1,-.75);add(c,C(.11,.2,14),chrome,x*.75,.45,2.38).rotation.x=PI/2;[-1.45,1.42].forEach(z=>wheel(c,x*1.58,.47,z,.47,rim,det,.34,G(['#e11d48','#facc15','#2563eb'][v%3])));
+if(v%6===5){add(c,B(.42,.2,.34),m,x,1,-1.7);add(c,B(.3,.11,.03),white,x,1.01,-1.89)}});
+if(v%2===0)add(c,B(1.5,.04,.05),red,0,.85,2.4);
+if(a===2||v%7===3||category==='muscle'||category==='hypercar'){add(c,B(category==='hypercar'?2.35:2.2,.07,.5),carbon,0,1.56,2);[-.65,.65].forEach(x=>add(c,B(.07,.54,.2),carbon,x,1.29,2));[-1.12,1.12].forEach(x=>add(c,B(.05,.28,.55),carbon,x,1.56,2))}else add(c,B(1.7,.07,.22),m,0,1.11,2.16);
+// Capô, portas e para-choques como subpeças independentes para o efeito de impacto.
+if(!det)add(c,B(1.35,.09,.88),m,0,.96,-1.18);(det?[]:[-.94,.94]).forEach(x=>{add(c,B(.09,.55,1.05),m,x,.72,-.02);add(c,B(.12,.1,.16),chrome,x*1.08,1.02,-.12)});add(c,B(1.82,.2,.18),carbon,0,.48,-2.38);add(c,B(1.82,.2,.18),carbon,0,.48,2.38);if(category==='suv'){add(c,B(1.82,.12,.42),carbon,0,1.58,-.15);add(c,B(.12,.48,.12),chrome,-.92,.72,-1.45);add(c,B(.12,.48,.12),chrome,.92,.72,-1.45)}else if(category==='muscle'){add(c,B(1.35,.22,.7),carbon,0,1.12,-1.6);[-.55,.55].forEach(x=>add(c,C(.09,.28,12),chrome,x,.43,2.5).rotation.x=PI/2)}else if(category==='hypercar'){[-.75,.75].forEach(x=>add(c,B(.28,.28,.5),carbon,x,.76,-.2));add(c,B(1.9,.08,.72),carbon,0,.32,2.35)}else if(category==='hatch'){add(c,B(1.55,.09,.3),m,0,1.02,1.7)}
+if(det){const esp=M('#cfe6ff',{metalness:1,roughness:.03,envMap:env});
+const barra=(x,z1,y1,z2,y2,t,m2)=>{const o=add(c,B(t,t,Math.hypot(z2-z1,y2-y1)),m2,x,(y1+y2)/2,(z1+z2)/2);o.rotation.x=Math.atan2(y1-y2,z2-z1)};
+const[f,tf,tr,bk]=q.map(n=>[-n[0],n[1]]);
+[-.36,.36].forEach(x=>{add(c,B(.4,.46,.13),black,x,1.16,.42).rotation.x=.18;add(c,B(.2,.15,.1),black,x,1.42,.48)});add(c,B(1.35,.12,.24),carbon,0,1.07,-.45);add(c,new T.TorusGeometry(.13,.022,8,20),black,-.36,1.15,-.26);
+[-1,1].forEach(l=>{[-1.45,1.42].forEach(z=>add(c,new T.TorusGeometry(.57,.028,8,28,PI),carbon,l*1.04,.47,z).rotation.y=PI/2);add(c,B(.02,.13,.2),esp,l*1.09,1.1,-.64);
+for(const x of[.5,.73]){const pr=add(c,new T.SphereGeometry(.065,12,10),farol,l*x,a===1?.62:.7,-2.47)}add(c,B(.52,.17,.05),glass,l*.62,a===1?.62:.7,-2.54);
+add(c,C(.085,.24,16),chrome,l*.3,.43,2.45).rotation.x=PI/2;add(c,C(.06,.25,16),black,l*.3,.43,2.46).rotation.x=PI/2});
+add(c,B(1.75,.07,.05),lanterna,0,.9,2.48);
+const colmeia=tex(256,64,x=>{x.fillStyle='#000';x.fillRect(0,0,256,64);x.strokeStyle='#555';x.lineWidth=2;for(let j=0;j<6;j++)for(let i=0;i<17;i++){x.beginPath();for(let k=0;k<7;k++)x.lineTo(i*16+(j%2)*8+Math.cos(k*PI/3)*8,j*12+Math.sin(k*PI/3)*8);x.stroke()}}),gr=M('#fff',{map:colmeia,roughness:.5});
+add(c,B(1.15,.26,.04),gr,0,.55,-2.47);add(c,B(1.3,.2,.04),gr,0,.56,2.45);for(const x of[-.45,-.15,.15,.45])add(c,B(.04,.2,.45),carbon,x,.27,2.3);
+const placa=tex(256,80,x=>{x.fillStyle='#fff';x.fillRect(0,0,256,80);x.fillStyle='#1d4ed8';x.fillRect(0,0,256,18);x.fillStyle='#111';x.font='bold 46px system-ui';x.textAlign='center';x.fillText('mrz 2026',128,66)});add(c,B(.6,.19,.02),M('#fff',{map:placa,metalness:0}),0,.73,2.52);
+if(category==='supercar'||category==='hypercar'){[-1,1].forEach(l=>{add(c,B(.06,.32,.75),black,l*1.04,.68,.55).rotation.x=-.25;add(c,B(.1,.06,.85),carbon,l*1.06,.87,.55).rotation.x=-.25});add(c,B(2.25,.05,.45),carbon,0,1.46,2.12);[-.7,.7].forEach(x=>add(c,B(.07,.42,.16),carbon,x,1.24,2.1))}
+if(category==='muscle'){add(c,B(.62,.2,.7),m,0,1.14,-1.45);add(c,B(.52,.1,.05),black,0,1.17,-1.81);add(c,B(1.9,.42,.08),black,0,.66,-2.4)}}
+c.scale.set(proportions[0],proportions[1],proportions[2]);c.userData.mrzCategory=category;under(c,neonCol,3.8,6);return c}
+function moto(col,v=0,neonCol,category='superbike'){let c=new T.Group(),m=paint(col),acc=paint(['#e11d48','#2563eb','#f5f5f5','#84cc16'][v%4]),suit=M('#181822',{roughness:.6});const mi=['superbike','naked','adventure','touring','retro'].indexOf(category);const mt=Math.max(0,mi);
+
+wheel(c,0,.55,-1.15,.55,v%2?chrome:carbon,true,.2,G('#facc15'));wheel(c,0,.55,1.1,.55,carbon,true,.38);
+add(c,C(.26,.04,24),aco,-.14,.55,-1.15).rotation.z=PI/2;add(c,C(.26,.04,24),aco,.14,.55,-1.15).rotation.z=PI/2;
+for(const l of[-.2,.2]){const h=[l,1.38,-.65],pv=[l,.72,.35],st2=[l,1.32,.62];[[h,pv],[h,st2],[pv,st2],[h,[l,.9,-.25]],[[l,.9,-.25],pv],[[l,.9,-.25],st2]].forEach(([a,b])=>cano(c,a,b,.035,aco));cano(c,pv,[l*1.2,.55,1.1],.065,aco);cano(c,[l*1.1,.62,.85],st2,.03,chrome)}
+add(c,B(.46,.42,.55),M('#2a2a30',{metalness:.85,roughness:.45,envMap:env}),0,.7,-.12);for(let i=0;i<6;i++)add(c,B(.54,.025,.6),aco,0,.58+i*.075,-.12);[-1,1].forEach(l=>add(c,C(.18,.06,20),carbon,l*.27,.65,0).rotation.z=PI/2);
+[-.15,0,.15].forEach(x=>add(c,new T.TubeGeometry(new T.CatmullRomCurve3([[x,.82,-.4],[x,.45,-.55],[x*.6+.1,.32,-.1],[.3,.45,.45]].map(n=>new T.Vector3(...n))),20,.035,8),chrome));cano(c,[.3,.45,.45],[.33,.78,1.45],.11,aco);
+add(c,new T.TubeGeometry(new T.CatmullRomCurve3([[-.25,.74,.25],[-.25,.77,1.1],[-.25,.55,1.33],[-.25,.33,1.1],[-.25,.56,.25],[-.25,.65,.15]].map(n=>new T.Vector3(...n)),true),48,.022,6,true),ouro);add(c,new T.TorusGeometry(.2,.03,6,24),ouro,-.25,.55,1.1).rotation.y=PI/2;
+add(c,B(.36,.12,.05),black,0,2.24,-.54);
+if(mt===0)for(const l of[-1,1]){add(c,B(.42,.035,.2),carbon,l*.36,1.22,-.92).rotation.z=l*.25;add(c,new T.SphereGeometry(.05,10,8),farol,l*.09,1.2,-1.42)}
+if(mt===1){add(c,new T.SphereGeometry(.17,16,12),farol,0,1.32,-1.0);cano(c,[-.62,1.56,-.66],[.62,1.56,-.66],.035,black)}
+loft(c,[[-.72,.12,1.18,1.36],[-.5,.27,1.1,1.56],[-.18,.3,1.08,1.6],[.12,.2,1.1,1.4],[.3,.13,1.14,1.32]],m);
+loft(c,[[.28,.15,1.2,1.36],[.65,.17,1.22,1.38],[1.1,.15,1.34,1.52],[1.55,.05,1.5,1.58]],m);
+loft(c,[[.12,.14,1.32,1.42],[.45,.15,1.33,1.45],[.8,.1,1.37,1.45]],black);
+if(mt===0){loft(c,[[-1.42,.07,1.08,1.28],[-1.18,.25,.9,1.48],[-.9,.33,.72,1.5],[-.6,.3,.7,1.28],[-.35,.2,.75,1.1]],m);loft(c,[[-.6,.14,.36,.6],[-.25,.3,.3,.68],[.15,.25,.34,.62],[.38,.1,.42,.55]],m)}
+for(const z of[-1.15,1.1])loft(c,[[z-.52,.08,.82,.9],[z-.25,.14,1.06,1.16],[z+.1,.15,1.12,1.21],[z+.42,.09,.96,1.04]],z<0?m:carbon);
+if(mt!==1)[-.25,.25].forEach(x=>solid(c,[[-.1,.6],[.8,.65],[1.1,1.1],[.2,1.02]],.05,acc,x));solid(c,[[.85,1.48],[.55,1.88,.8,1.78],[.45,1.5]],.26,glass);
+[-.3,.3].forEach(x=>{add(c,C(.06,.95,12),ouro,x*.6,.98,-.98).rotation.x=.44;add(c,B(.13,.13,.8),suit,x,1.68,-.38).rotation.x=-.7;add(c,B(.2,.2,.75),suit,x,1.16,.2).rotation.x=.55});
+add(c,B(.56,.8,.36),suit,0,1.72,.15).rotation.x=-.65;add(c,B(.58,.2,.38),acc,0,1.84,.06).rotation.x=-.65;add(c,new T.SphereGeometry(.28,24,18),m,0,2.22,-.28);
+add(c,B(.9,.06,.06),chrome,0,1.42,-.76);add(c,B(.3,.12,.18),white,0,1.18,-1.32);add(c,B(.24,.09,.1),red,0,1.5,1.55);add(c,C(.11,.9,14),chrome,.3,.72,.9).rotation.x=PI/2-.2;
+// Carenagens laterais e rabeta são peças separadas no conjunto da moto.
+[-.32,.32].forEach(x=>{add(c,B(.18,.36,.72),acc,x,1.02,.05);add(c,B(.16,.22,.42),m,x,1.52,.72)});
+if(mt===1){add(c,B(.82,.35,.72),m,0,1.28,-.18);add(c,B(.72,.12,.3),suit,0,1.62,.34)}else if(mt===2){add(c,B(.9,.58,.65),m,0,1.45,-.15);add(c,B(.72,.38,.25),glass,0,2.05,-.4);add(c,B(.72,.1,.72),carbon,0,.7,.05)}else if(mt===3){add(c,B(.95,.58,.9),m,0,1.34,-.1);add(c,B(.9,.46,.12),glass,0,2.08,-.55);add(c,B(.78,.3,.42),suit,0,1.8,.55)}else if(mt===4){add(c,B(.78,.32,.62),m,0,1.3,-.1);add(c,C(.22,.28,18),chrome,0,1.25,.65).rotation.x=PI/2;add(c,B(.72,.08,.32),suit,0,1.65,.4)}
+c.scale.set(mt===2||mt===3?1.12:1,mt===2?1.1:1,mt===3?1.12:1);c.userData.mrzCategory=category;under(c,neonCol,2.4,4.6);return c}
+const UG={'Épica':'#a855f7','Lendária':'#ff1f3d',Exclusiva:'#00d9ff'};
+function vehicleCategory(t,s){const d=((s.desc||'')+' '+(s.detail||'')+' '+(s.name||'')).toLowerCase();if(t==='car'){if(/hatch/.test(d))return'hatch';if(/sedã|sedan/.test(d))return'sedan';if(/fastback/.test(d))return'fastback';if(/suv/.test(d))return'suv';if(/muscle|mustang|camaro|charger/.test(d))return'muscle';if(/hyper|hipercarro|jesko|bolide|nevera|pista/.test(d))return'hypercar';if(/supercarro|supercar|motor central|mclarem|ferron|lambro|bugaro/.test(d))return'supercar';return'coupe'}if(/adventure|africa|tenere|himalayan|gs |v-strom|multistrada/.test(d))return'adventure';if(/touring|goldwing|tour|bagger/.test(d))return'touring';if(/retro|classic|continental|perak|nine t|iron 883/.test(d))return'retro';if(/naked|streetfighter|z900|mt-09|monster|super duke|brutale|cb650/.test(d))return'naked';return'superbike'}
+const simples=(t,s)=>{const o=new T.Group(),m=new T.MeshStandardMaterial({color:s.color||s.bg,metalness:.6,roughness:.25}),k=new T.MeshStandardMaterial({color:'#111'}),w=t==='moto'?.5:2;[[w,.6,4.2,.75,0,m],[w*.8,.5,1.9,1.3,.2,k]].forEach(([x,y,z,h,d,q])=>{const n=new T.Mesh(new T.BoxGeometry(x,y,z),q);n.position.set(0,h,d);o.add(n)});(t==='moto'?[0]:[-1,1]).forEach(x=>[-1.4,1.4].forEach(z=>{const r=new T.Mesh(new T.TorusGeometry(.33,.13,10,24),k);r.rotation.y=Math.PI/2;r.position.set(x,.46,z);o.add(r)}));return o},build=(t,s)=>{try{return build0(t,s)}catch(e){console.error(e);const q=document.getElementById(t+'Message');if(q)q.textContent='Erro no modelo: '+e.message;return simples(t,s)}},build0=(t,s)=>{const idx=Math.max(0,SHOP[t].list().findIndex(a=>a.id===s.id)),cat=vehicleCategory(t,s);return t==='moto'?moto(s.color||s.bg,idx,UG[s.rarity],cat):car(s.color||s.bg,idx,UG[s.rarity],cat,true)};
+// ===== Mundo: três mapas fixos =====
+const W=40,S=new T.Scene();S.fog=new T.Fog('#2a1a45',60,170);
+const hemi=new T.HemisphereLight('#9ab0ff','#4a2438',1);S.add(hemi);const sun=new T.DirectionalLight('#ffd2a0',1.2);S.add(sun);
+const cam=new T.PerspectiveCamera(70,560/880,.1,420),d=new T.Object3D();
+const ground=add(S,new T.PlaneGeometry(900,900),M('#141726',{roughness:.9,metalness:.1}),0,-.05,0);ground.rotation.x=-PI/2;
+const rain=new T.InstancedMesh(B(.02,.7,.02),new T.MeshBasicMaterial({color:'#aac4ff',transparent:true,opacity:.3}),450),drops=[...Array(450)].map(()=>[rnd(-22,22),rnd(0,16),rnd(-22,22)]);rain.frustumCulled=false;S.add(rain);
+const MT=(c,r=.85,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:0,...o});
+const pintura=(w,h,f,rep)=>{const t=tex(w,h,f);t.encoding=T.sRGBEncoding;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+const janelas=base=>pintura(128,128,x=>{x.fillStyle=base;x.fillRect(0,0,128,128);for(let i=8;i<120;i+=24)for(let j=8;j<120;j+=20){x.fillStyle=Math.random()<.5?['#ffd489','#ffeccb','#8fc4ff'][Math.random()*3|0]:'#141a2c';x.fillRect(i,j,15,12)}},true);
+const fachada=(cor,nome,faixa)=>pintura(256,192,x=>{x.fillStyle=cor;x.fillRect(0,0,256,192);x.fillStyle='#5b3a24';x.fillRect(108,112,40,80);for(const a of[20,180]){x.fillStyle='#fff';x.fillRect(a-4,104,64,56);x.fillStyle='#4f9fd1';x.fillRect(a,108,56,48)}if(nome){x.fillStyle=faixa;x.fillRect(0,28,256,52);x.fillStyle='#fff';x.font='bold 30px system-ui';x.textAlign='center';x.fillText(nome,128,65)}else for(const a of[44,156]){x.fillStyle='#4f9fd1';x.fillRect(a,30,56,44)}});
+const torres=['#3b3550','#2c3a5c','#4a3b46'].map(c=>{const t=janelas(c);return MT('#fff',.45,{map:t,emissive:'#fff',emissiveMap:t,emissiveIntensity:.55})});
+const casas=['#f6d7a7','#f2a7a0','#a9d8d1','#f4f1ea'].map(c=>MT('#fff',.85,{map:fachada(c)}));
+const lojas=[['MERCADO','#1f8a4c'],['PADARIA','#c2571a'],['FARMÁCIA','#c81e3a'],['SURF SHOP','#1769aa'],['ESCOLA','#6d3fb5'],['HOTEL','#b0306a']].map(([n,c])=>MT('#fff',.7,{map:fachada('#efe6d8',n,c)}));
+const mat={asfalto:MT('#2b2e38',.7),calcada:MT('#8f8b84'),faixa:G('#e8e2b0'),telha:MT('#a8432c'),tronco:MT('#6d4a2a'),pinho:MT('#1f5a36'),copa:MT('#2f9e4a'),areia:MT('#e8cf94',1),mar:MT('#1596c4',.15,{metalness:.3,envMap:env}),lago:MT('#1d6f8f',.1,{metalness:.4,envMap:env}),rocha:MT('#6a6470',1),neve:MT('#eef2ff'),branco:MT('#f4f4f4'),vermelho:MT('#d7263d'),amarelo:MT('#ffb703'),grama:MT('#3f7d3a'),rosa:G('#ff3fc0'),ciano:G('#27e0ff'),luz:G('#fff3c4'),poste:MT('#20202a'),mola:MT('#fff',.6,{map:pintura(256,16,x=>{for(let i=0;i<16;i++){x.fillStyle=i%2?'#111':'#ffc400';x.fillRect(i*16,0,16,16)}})})};
+const geo={caixa:B(1,1,1),cil:new T.CylinderGeometry(1,1,1,10),cone:new T.ConeGeometry(1,1,8),telhado:new T.ConeGeometry(1,1,4),bola:new T.SphereGeometry(1,10,8),disco:new T.CylinderGeometry(1,1,1,48),anel:new T.TorusGeometry(1,.06,8,48)};geo.telhado.rotateY(PI/4);
+// ruas de cada mapa (pontos x,z); curva=true suaviza
+const reta=(...p)=>({p}),curva=(fechada,...p)=>({p,curva:true,fechada});
+const circulo=(cx,cz,r)=>curva(true,...[...Array(12)].map((_,i)=>[cx+Math.cos(i*PI/6)*r,cz+Math.sin(i*PI/6)*r]));
+const DEF={
+neon:{ceu:['#03040f','#1d1650','#b4527a','#0a0814'],fog:'#2a1a45',hemi:['#9ab0ff','#4a2438',1],sol:['#ffd2a0',1.1],chao:'#171a28',inicio:[3,90,0],
+ruas:[reta([0,190],[0,-28]),reta([0,-92],[0,-190]),circulo(0,-60,32),reta([-170,90],[170,90]),reta([-170,-60],[-32,-60]),reta([32,-60],[170,-60]),reta([-90,190],[-90,-150]),reta([100,150],[100,-190]),reta([-170,20],[100,20]),curva(false,[-170,160],[-90,90],[0,20],[100,-60],[170,-130]),reta([-90,-150],[100,-150])]},
+praia:{ceu:['#1e6fd0','#7cc4f2','#e6f6ff','#d8c59a'],fog:'#bfe3f5',hemi:['#cfe9ff','#b89a6a',.8],sol:['#fff1d0',1.45],chao:'#b9b08f',inicio:[-27,130,0],
+ruas:[curva(false,[50,200],[30,130],[55,60],[35,-10],[65,-80],[40,-140],[55,-200]),reta([-30,190],[-30,-190]),curva(false,[-110,170],[-130,60],[-100,-40],[-125,-170]),reta([-110,170],[36,170]),reta([-129,70],[52,70]),reta([-105,-30],[38,-30]),reta([-118,-140],[40,-140])]},
+serra:{ceu:['#1b2a5e','#7a5a9a','#ffb27a','#2a2030'],fog:'#c58f86',hemi:['#ffd9c0','#35402a',.75],sol:['#ffb070',1.5],chao:'#3d6136',inicio:[0,150,PI/2],
+ruas:[curva(true,[0,150],[-70,165],[-150,120],[-110,50],[-165,-30],[-130,-130],[-40,-100],[10,-170],[110,-145],[90,-60],[170,-10],[150,100],[75,115]),curva(false,[-110,50],[-40,40],[0,0],[50,10],[90,-60])]}};
+const mundos={};let mapa='neon',mundo=null;
+function amostrar(r){const v=r.p.map(([x,z])=>new T.Vector3(x,0,z));let pts;
+if(r.curva){const c=new T.CatmullRomCurve3(v,!!r.fechada);pts=c.getSpacedPoints(Math.ceil(c.getLength()/5)).map(a=>[a.x,a.z])}
+else{const[[ax,az],[bx,bz]]=r.p,n=Math.ceil(Math.hypot(bx-ax,bz-az)/5);pts=[...Array(n+1)].map((_,i)=>[ax+(bx-ax)*i/n,az+(bz-az)*i/n])}
+const s=[0];for(let i=1;i<pts.length;i++)s.push(s[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));return{pts,s,len:s[s.length-1],fechada:!!r.fechada}}
+function distRuas(m,x,z,raio){let best=1e9;const lista=m.grade.get(Math.floor(x/40)+','+Math.floor(z/40))||[];for(const[ax,az,bx,bz]of lista){const dx=bx-ax,dz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1)));best=Math.min(best,Math.hypot(x-ax-dx*t,z-az-dz*t))}return best}
+const ponto=(r,s)=>{let i=1;while(i<r.s.length-1&&r.s[i]<s)i++;const[ax,az]=r.pts[i-1],[bx,bz]=r.pts[i],l=r.s[i]-r.s[i-1]||1,t=(s-r.s[i-1])/l;return{x:ax+(bx-ax)*t,z:az+(bz-az)*t,dx:(bx-ax)/l,dz:(bz-az)/l}};
+function construir(nome){const def=DEF[nome],grupo=new T.Group(),lotes=new Map(),ocup=[];
+const m={def,grupo,ruas:def.ruas.map(amostrar),grade:new Map(),molas:[]};
+for(const r of m.ruas)for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i],cx=Math.floor((a[0]+b[0])/80),cz=Math.floor((a[1]+b[1])/80);for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){const k=(cx+u)+','+(cz+v);if(!m.grade.has(k))m.grade.set(k,[]);m.grade.get(k).push([...a,...b])}}
+// junta as peças por material e região (poucas chamadas de desenho)
+const poe=(mt,g,x,y,z,sx,sy,sz,ry=0,uvh=0)=>{d.position.set(x,y,z);d.rotation.set(0,ry,0);d.scale.set(sx,sy,sz);d.updateMatrix();const c=g.index?g.toNonIndexed():g.clone();c.applyMatrix4(d.matrix);if(uvh){const u=c.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*2,u.getY(i)*uvh)}const k=mt.uuid+Math.floor(x/90)+','+Math.floor(z/90);if(!lotes.has(k))lotes.set(k,[mt,[]]);lotes.get(k)[1].push(c)};
+const livre=(x,z,r)=>distRuas(m,x,z)>10+r*.8&&ocup.every(o=>Math.hypot(o[0]-x,o[1]-z)>o[2]+r);
+let seed=nome.length*97;const R1=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const arvore=(x,z,p)=>{const h=3+R1()*3;poe(mat.tronco,geo.cil,x,h*.3,z,.3,h*.6,.3);if(p){poe(mat.pinho,geo.cone,x,h*.8,z,h*.42,h,h*.42);poe(mat.pinho,geo.cone,x,h*1.25,z,h*.3,h*.7,h*.3)}else poe(mat.copa,geo.bola,x,h*.85,z,h*.38,h*.34,h*.38)};
+const palmeira=(x,z)=>{poe(mat.tronco,geo.cil,x,3,z,.25,6,.25);for(let i=0;i<6;i++){const a=i*PI/3;poe(mat.copa,geo.caixa,x+Math.cos(a)*1.4,6,z-Math.sin(a)*1.4,3,.1,.6,a)}};
+const casa=(x,z,ry)=>{const c=casas[R1()*4|0];poe(c,geo.caixa,x,2.2,z,8,4.4,7,ry);poe(mat.telha,geo.telhado,x,5.6,z,5.9,2.4,5.4,ry)};
+const loja=(x,z,ry)=>{poe(lojas[R1()*lojas.length|0],geo.caixa,x,2.7,z,10,5.4,8,ry);poe(mat.poste,geo.caixa,x,5.6,z,10.4,.4,8.4,ry)};
+const torre=(x,z,ry,h)=>{const w=8+R1()*3;poe(torres[R1()*3|0],geo.caixa,x,h/2,z,w,h,w,ry,h/12);poe(mat.poste,geo.caixa,x,h+.5,z,w*.6,1,w*.6,ry);if(R1()<.4)poe(R1()<.5?mat.rosa:mat.ciano,geo.caixa,x,h*.6,z,w+.3,.7,w+.3,ry)};
+// marcos fixos de cada mapa
+const marco=(x,z,r)=>ocup.push([x,z,r]);
+if(nome==='neon'){marco(0,-60,22);poe(mat.calcada,geo.disco,0,.2,-60,22,.4,22);poe(mat.lago,geo.disco,0,.55,-60,10,.4,10);poe(mat.poste,geo.cil,0,9,-60,1.2,18,1.2);for(const[y,r]of[[8,5],[13,3.5],[18,2]])poe(mat.ciano,geo.anel,0,y,-60,r,r,r);
+marco(-45,140,30);poe(mat.grama,geo.caixa,-45,.1,140,56,.2,44);for(let i=0;i<34;i++)arvore(-70+R1()*50,121+R1()*38);
+marco(50,55,28);poe(mat.branco,geo.disco,50,3,55,24,6,19);poe(mat.grama,geo.disco,50,6.1,55,18,.3,13);for(const[a,b]of[[-20,-14],[20,-14],[-20,14],[20,14]]){poe(mat.poste,geo.cil,50+a,9,55+b,.4,18,.4);poe(mat.luz,geo.caixa,50+a,18,55+b,3,1.4,.6)}}
+if(nome==='praia'){for(let z=-220;z<=220;z+=12){let lx=30;for(const p of m.ruas[0].pts)if(Math.abs(p[1]-z)<6)lx=p[0];poe(mat.areia,geo.caixa,lx+25,.01,z,32,.1,12.5);poe(mat.mar,geo.caixa,lx+151,.04,z,220,.1,12.5);poe(mat.branco,geo.caixa,lx+41,.06,z,1.6,.1,11);palmeira(lx+13,z+R1()*4);if(R1()<.8){const ux=lx+22+R1()*13;poe(mat.branco,geo.cil,ux,1.1,z,.08,2.2,.08);poe(R1()<.5?mat.vermelho:mat.amarelo,geo.cone,ux,2.3,z,1.8,.7,1.8)}marco(lx+30,z,24)}
+for(let i=0;i<9;i++)poe(mat.tronco,geo.caixa,100+i*6,1.2,20,6,.4,7);for(let i=0;i<6;i++)poe(mat.tronco,geo.cil,100+i*10,.6,20,.5,1.8,.5);
+poe(mat.rocha,geo.disco,110,1,-190,12,3,12);for(let i=0;i<5;i++)poe(i%2?mat.vermelho:mat.branco,geo.cil,110,4+i*4,-190,3.6-i*.4,4,3.6-i*.4);poe(mat.luz,geo.bola,110,24,-190,2.2,2.2,2.2)}
+if(nome==='serra'){marco(40,75,36);poe(mat.lago,geo.disco,40,.1,75,34,.2,27);
+marco(-45,5,12);poe(mat.branco,geo.caixa,-45,4,5,9,8,14);poe(mat.telha,geo.telhado,-45,10.5,5,7,5,11);poe(mat.branco,geo.caixa,-45,9,14,5,18,5);poe(mat.telha,geo.telhado,-45,21,14,4,6,4);
+for(let i=0;i<34;i++){const a=i*PI/17,r=250+R1()*40,h=55+R1()*75,x=Math.cos(a)*r,z=Math.sin(a)*r;poe(mat.rocha,geo.cone,x,h/2,z,55,h,55);poe(mat.neve,geo.cone,x,h*.86,z,15.6,h*.28,15.6)}}
+// construções alinhadas às ruas
+m.ruas.forEach((r,ri)=>{for(let s=6;s<r.len;s+=11){const p=ponto(r,s);for(const lado of[-1,1]){const off=15+R1()*4,x=p.x-p.dz*off*lado,z=p.z+p.dx*off*lado,ry=Math.atan2(p.dz*lado,-p.dx*lado);
+if(!livre(x,z,5.5))continue;const k=R1(),centro=Math.hypot(x,z)<100;
+if(nome==='neon'){if(k<.12)loja(x,z,ry);else torre(x,z,ry,centro?18+R1()*34:8+R1()*16)}
+else if(nome==='praia'){if(k<.25)loja(x,z,ry);else if(k<.82)casa(x,z,ry);else palmeira(x,z)}
+else{if(Math.hypot(x,z)<70&&k<.7)k<.2?loja(x,z,ry):casa(x,z,ry);else arvore(x,z,true)}ocup.push([x,z,5.5])}}});
+const nArv={neon:60,praia:160,serra:900}[nome];for(let i=0;i<nArv;i++){const x=-220+R1()*440,z=-220+R1()*440;if(!livre(x,z,2.5))continue;if(nome==='neon')torre(x,z,0,10+R1()*22);else if(nome==='praia')R1()<.5?palmeira(x,z):casa(x,z,(R1()*4|0)*PI/2);else arvore(x,z,true);ocup.push([x,z,nome==='serra'?2.5:6])}
+// ruas, faixas, postes e quebra-molas
+const fita=(r,hw,y,mt)=>{const v=[];for(let i=1;i<r.pts.length;i++){const[ax,az]=r.pts[i-1],[bx,bz]=r.pts[i],l=Math.hypot(bx-ax,bz-az)||1,nx=-(bz-az)/l*hw,nz=(bx-ax)/l*hw,e=(bx-ax)/l*1.2,f=(bz-az)/l*1.2;const P=[[ax-e+nx,az-f+nz],[ax-e-nx,az-f-nz],[bx+e+nx,bz+f+nz],[bx+e-nx,bz+f-nz]];for(const j of[0,2,1,1,2,3])v.push(P[j][0],y,P[j][1])}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals();const o=add(grupo,g,mt);o.receiveShadow=true};
+m.ruas.forEach((r,i)=>{fita(r,10,.015+i*.0003,mat.calcada);fita(r,7,.05+i*.0003,mat.asfalto);for(let s=4;s<r.len;s+=8){const p=ponto(r,s);poe(mat.faixa,geo.caixa,p.x,.07,p.z,.25,.02,3,Math.atan2(p.dx,p.dz))}
+for(let s=14;s<r.len;s+=30){const p=ponto(r,s),x=p.x-p.dz*9,z=p.z+p.dx*9;if(distRuas(m,x,z)<8)continue;poe(mat.poste,geo.cil,x,3,z,.14,6,.14);poe(mat.luz,geo.bola,x,6.1,z,.35,.35,.35)}
+if(i%2===0&&r.len>120){const p=ponto(r,r.len*.37);m.molas.push({...p,id:i});poe(mat.mola,geo.caixa,p.x,.12,p.z,13.4,.24,.8,Math.atan2(p.dx,p.dz))}});
+for(const[mt,gs]of lotes.values()){const g=new T.BufferGeometry();for(const n of['position','normal','uv']){const tam=gs.reduce((a,c)=>a+c.attributes[n].array.length,0),arr=new Float32Array(tam);let o=0;for(const c of gs){arr.set(c.attributes[n].array,o);o+=c.attributes[n].array.length}g.setAttribute(n,new T.BufferAttribute(arr,n==='uv'?2:3))}g.computeBoundingSphere();const o=add(grupo,g,mt);o.receiveShadow=true}
+m.ceu=pintura(512,1024,x=>{const g=x.createLinearGradient(0,0,0,1024),c=def.ceu;[[0,c[0]],[.38,c[1]],[.54,c[2]],[.66,c[3]]].forEach(([a,k])=>g.addColorStop(a,k));x.fillStyle=g;x.fillRect(0,0,512,1024);if(nome==='neon'){x.fillStyle='#fff';for(let i=0;i<220;i++){x.globalAlpha=R1();x.fillRect(R1()*512,R1()*360,1.5,1.5)}}});
+// minimapa
+const mini=m.mini=document.createElement('canvas');mini.width=mini.height=120;const x=mini.getContext('2d');x.fillStyle='rgba(8,6,18,.7)';x.fillRect(0,0,120,120);x.strokeStyle='#cfc6ff';x.lineWidth=2.5;for(const r of m.ruas){x.beginPath();r.pts.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](60+a*.29,60+b*.29));x.stroke()}
+S.add(grupo);return m}
+function minimapa(c,st){if(!mundo)return;c.drawImage(mundo.mini,428,52,120,120);c.fillStyle='#00d9ff';c.beginPath();c.arc(488+st.px*.29,112+st.pz*.29,4,0,7);c.fill()}
+const ok=(x,z)=>distRuas(mundo,x,z)<6.3,place=()=>{};
+// trânsito percorre as ruas, na mão direita
+function andar(t,dt){const r=mundo.ruas[t.r];t.s+=t.dir*.18*dt;if(r.fechada)t.s=(t.s+r.len)%r.len;else if(t.s>r.len||t.s<0){t.dir*=-1;t.s=Math.max(0,Math.min(r.len,t.s))}const p=ponto(r,t.s),fx=p.dx*t.dir,fz=p.dz*t.dir;t.x=p.x-fz*3.2;t.z=p.z+fx*3.2;t.h=Math.atan2(-fx,-fz);return t}
+const novoCarro=()=>{let t,n=0;do{const r=Math.random()*mundo.ruas.length|0;t=andar({r,s:Math.random()*mundo.ruas[r].len,dir:Math.random()<.5?1:-1},0)}while(n++<20&&Math.hypot(t.x-mundo.def.inicio[0],t.z-mundo.def.inicio[1])<30);return t};
+const spawn=q=>{const r=mundo.ruas[Math.random()*mundo.ruas.length|0],p=ponto(r,Math.random()*r.len);q.x=p.x;q.z=p.z;return q};
+const traffic=['#e0526a','#f0a030','#8b5cf6','#35b5a0','#e5e7eb','#2563eb','#111827','#dc2626','#16a34a','#f472b6','#94a3b8','#0ea5e9'].map((col,i)=>{let o=car(col,i);S.add(o);return o}),coins=[...Array(30)].map(()=>{let o=add(S,C(.7,.14),G('#ffd23f'));o.rotation.x=PI/2;return o});
+const reset=st=>{const[x,z,h]=mundo.def.inicio;return Object.assign(st,{mapa,px:x,pz:z,h,camH:h,v:0,steer:0,pitch:0,bodyRoll:0,leanAngle:0,y:0,vy:0,bump:null,wheelie:0,tr:traffic.map(novoCarro),cn:coins.map(()=>spawn({}))})};
+const quebraMola=(st,dt)=>{const b=mundo.molas.find(b=>Math.abs((st.px-b.x)*b.dx+(st.pz-b.z)*b.dz)<.9&&Math.abs((st.px-b.x)*b.dz-(st.pz-b.z)*b.dx)<7),id=b?b.id:null;if(id!==null&&id!==st.bump&&st.v>.04){const forte=st.v>.3;st.vy=Math.min(.2,st.v*(forte?.26:.14));st.pitch=(st.pitch||0)+Math.min(.09,st.v*.13);if(forte){st.v*=.65;if(navigator.vibrate)navigator.vibrate(70)}}st.bump=id;st.vy=(st.vy||0)-.016*dt;st.y=Math.max(0,(st.y||0)+st.vy*dt);if(!st.y)st.vy=0};
+function trocarMapa(n){mapa=DEF[n]?n:'neon';if(mundo)mundo.grupo.visible=false;mundo=mundos[mapa]||(mundos[mapa]=construir(mapa));mundo.grupo.visible=true;const f=mundo.def;
+S.background=mundo.ceu;S.fog.color.set(f.fog);hemi.color.set(f.hemi[0]);hemi.groundColor.set(f.hemi[1]);hemi.intensity=f.hemi[2];sun.color.set(f.sol[0]);sun.intensity=f.sol[1];ground.material.color.set(f.chao);rain.visible=mapa==='neon';
+try{localStorage.setItem('mrzMap',mapa)}catch(_){}}
+let salvo='neon';try{salvo=localStorage.getItem('mrzMap')||'neon'}catch(_){}trocarMapa(salvo);
+// Efeito cinematográfico de colisão: peças visuais, faíscas e fumaça.
+let crashRAF=0;
+function crashFX(st){if(window.MRZCrash)window.MRZCrash.run({st,origin:me,scene:S,renderer:R,camera:cam,THREE:T,render:()=>R.render(S,cam),random:rnd});else{st.running=false;if(me)me.visible=false;}}
+const cache={},low=document.createElement('canvas');low.width=140;low.height=220;let me,meKey;const base=drawDrive;
+drawDrive=function(st){try{if(st.mapa!==mapa)reset(st);const type=st.type,sk=eqSkin(type),key=type+sk.id,k=st.keys||{},now=performance.now();if(meKey!==key){if(me)S.remove(me);me=cache[key]||(cache[key]=build(type,sk));S.add(me);meKey=key}
+me.position.set(st.px,0,st.pz);me.rotation.set(0,st.h,type==='moto'&&st.running?((k.left?1:0)-(k.right?1:0))*.3:0,'YXZ');place(Math.floor(st.px/W),Math.floor(st.pz/W));ground.position.set(st.px,0,st.pz);
+traffic.forEach((o,i)=>{const t=st.tr[i];o.position.set(t.x,0,t.z);o.rotation.y=t.h;o.visible=Math.hypot(t.x-st.px,t.z-st.pz)<90});coins.forEach((o,i)=>{o.position.set(st.cn[i].x,1,st.cn[i].z);o.rotation.z=now*.004});
+drops.forEach((r,i)=>{d.position.set(st.px+r[0],((r[1]-now*.018)%16+16)%16,st.pz+r[2]);d.scale.set(1,1,1);d.rotation.set(.1,0,0);d.updateMatrix();rain.setMatrixAt(i,d.matrix)});rain.instanceMatrix.needsUpdate=true;
+st.camH+=(st.h-st.camH)*.12;const sx=Math.sin(st.camH),sz=Math.cos(st.camH);let D=10,x,z;do{x=st.px+sx*D;z=st.pz+sz*D;D--}while(D>3&&distRuas(mundo,x,z)>11);cam.position.set(x,4.8,z);cam.lookAt(st.px-sx*7,1,st.pz-sz*7);R.render(S,cam);
+const c=st.ctx;c.drawImage(R.domElement,0,0,R.domElement.width,R.domElement.height,0,0,560,880);const b=low.getContext('2d');b.filter='brightness(.75) contrast(2.3) blur(3px)';b.drawImage(R.domElement,0,0,R.domElement.width,R.domElement.height,0,0,140,220);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.5;c.drawImage(low,0,0,560,880);c.globalCompositeOperation='soft-light';c.globalAlpha=.55;const g=c.createLinearGradient(0,0,0,880);g.addColorStop(0,'#2338b0');g.addColorStop(1,'#ff9a4a');c.fillStyle=g;c.fillRect(0,0,560,880);c.restore();
+neon(c,280,82,62);c.textAlign='left';c.fillStyle='#fff';c.font='900 44px system-ui';c.fillText((st.running?Math.round(st.v*250):0)+' km/h',18,860);c.font='bold 20px system-ui';c.fillText(Math.floor(st.distance||0)+' m   🪙 '+(st.got||0),18,34)}catch(e){console.error(e);base(st)}};
+const ts=new T.Scene();ts.background=new T.Color('#1b1533');ts.add(new T.HemisphereLight('#fff','#445',1.1));const tl=new T.DirectionalLight('#fff',1);tl.position.set(-3,6,-4);ts.add(tl);const tc=new T.PerspectiveCamera(32,4/3,.1,50),thumbs={};
+window.thumb3d=(t,s)=>{const key=t+s.id;if(!thumbs[key]){const o=build(t,s),f=t==='moto'?.72:1;ts.add(o);R.setSize(240,180);tc.position.set(-6.2*f,3.4*f,-7.4*f);tc.lookAt(0,t==='moto'?1.1:.7,0);R.render(ts,tc);thumbs[key]=R.domElement.toDataURL('image/jpeg',.85);R.setSize(560,880);ts.remove(o);o.traverse(n=>n.geometry&&n.geometry.dispose())}return thumbs[key]};
+for(const t of['car','moto'])drawDrive(driveState[t]);
+
+// === Acabamento: pintura, sombras e luz de contorno ===
+const flake=(()=>{const t=tex(128,128,x=>{for(let i=0;i<128;i+=2)for(let j=0;j<128;j+=2){const v=100+Math.random()*60|0;x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(i,j,2,2)}});t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(6,6);return t})();
+const finish=o=>o.traverse(n=>{const m=n.material;if(!n.isMesh||!m)return;n.castShadow=!m.transparent;if(m.isMeshPhysicalMaterial&&m.clearcoat){m.bumpMap=flake;m.bumpScale=.0025;m.metalness=.82;m.roughness=.19;m.envMapIntensity=2;m.needsUpdate=true}});
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0008;Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.camera.updateProjectionMatrix();S.add(sun.target);
+const rim=new T.DirectionalLight('#00d9ff',.5);rim.position.set(6,4,-8);S.add(rim);
+window.MRZMapa={get atual(){return mapa},trocar(m){window.MRZ3DDrive.pause();if(window.MRZCrash)window.MRZCrash.reset();trocarMapa(m);for(const t of['car','moto']){const st=driveState[t];reset(st);st.distance=0;st.got=0}drawDrive(driveState.car);drawDrive(driveState.moto)}};
+
+// === v12 REALISMO + MOBILIDADE (inside 3D scope) ===
+const smokePool=[];
+function makeSmoke(){const g=new T.Group();const mat=new T.MeshBasicMaterial({color:'#c8c4d0',transparent:true,opacity:.35,depthWrite:false});for(let i=0;i<3;i++){const m=new T.Mesh(new T.SphereGeometry(rnd(.15,.35),6,6),mat.clone());m.position.set(rnd(-.3,.3),rnd(0,.2),rnd(-.2,.2));g.add(m)}g.visible=false;S.add(g);return{g,life:0,vx:0,vz:0}}
+for(let i=0;i<28;i++)smokePool.push(makeSmoke());
+function emitSmoke(x,z,h,power){if(power<.08)return;const p=smokePool.find(s=>s.life<=0);if(!p)return;p.g.visible=true;p.life=45+power*40;p.g.position.set(x+Math.sin(h)*1.4,.15,z+Math.cos(h)*1.4);p.vx=rnd(-.02,.02);p.vz=rnd(-.02,.02);p.g.scale.setScalar(.6+power*.8);p.g.children.forEach(c=>{c.material.opacity=.4;c.scale.setScalar(1)})}
+function updateSmoke(){smokePool.forEach(p=>{if(p.life<=0){p.g.visible=false;return}p.life--;p.g.position.x+=p.vx;p.g.position.z+=p.vz;p.g.position.y+=.012;p.g.scale.multiplyScalar(1.012);p.g.children.forEach(c=>{c.material.opacity=Math.max(0,p.life/60*.4)})})}
+
+const phys={accel:.72,coast:.28,brake:.05,accelRate:.045,brakeRate:.12,turnBase:.052,snapBack:.06,wallBounce:.88,leanMax:.4};
+let wheelSpin=0,bouncePhase=0,lastV=0;
+
+const _drawDrive=drawDrive;
+drawDrive=function(st){try{if(st.mapa!==mapa)reset(st);const type=st.type,sk=eqSkin(type),key=type+sk.id,k=st.keys||{},now=performance.now();if(meKey!==key){if(me)S.remove(me);me=cache[key]||(cache[key]=build(type,sk));S.add(me);finish(me);sun.userData.k=key;meKey=key}
+const speed=st.v||0;wheelSpin+=speed*.55;const accelDelta=speed-lastV;lastV=speed;bouncePhase+=.18;
+const bounce=st.running?Math.sin(bouncePhase)*.02*Math.min(1,speed*3)+Math.max(0,accelDelta)*.9:0;
+const lean=(type==='moto'&&st.running)?(st.leanAngle||0):0;
+const carRoll=(type==='car'&&st.running)?(st.bodyRoll||0):0;
+const w=type==='moto'&&st.running?st.wheelie||0:0,dz=1.1-(.55*Math.sin(w)+1.1*Math.cos(w));me.position.set(st.px+Math.sin(st.h)*dz,bounce+(st.y||0)+.55-(.55*Math.cos(w)-1.1*Math.sin(w)),st.pz+Math.cos(st.h)*dz);me.visible=true;me.rotation.set(w+(st.running?(st.pitch||0)*(type==='moto'?.6:1):0),st.h,type==='moto'?lean:-carRoll,'YXZ');
+if(me&&st.running){me.traverse(o=>{if(o.userData.wheel)o.rotation.x=-wheelSpin})}
+if(st.running){const hardGas=k.gas&&speed>.12&&speed<.55;const hardBrake=k.brake&&speed>.18;if(hardGas||hardBrake||Math.abs(st.steer||0)>.8&&speed>.4)emitSmoke(st.px,st.pz,st.h,hardBrake?.75:.4)}
+updateSmoke();
+place(Math.floor(st.px/W),Math.floor(st.pz/W));ground.position.set(st.px,0,st.pz);
+traffic.forEach((o,i)=>{const t=st.tr[i];o.position.set(t.x,0,t.z);o.rotation.y=t.h;o.visible=Math.hypot(t.x-st.px,t.z-st.pz)<90});
+coins.forEach((o,i)=>{o.position.set(st.cn[i].x,1.1+Math.sin(now*.005+i)*.18,st.cn[i].z);o.rotation.z=now*.004;o.rotation.y=now*.003});
+drops.forEach((r,i)=>{d.position.set(st.px+r[0],((r[1]-now*.018)%16+16)%16,st.pz+r[2]);d.scale.set(1,1,1);d.rotation.set(.1,0,0);d.updateMatrix();rain.setMatrixAt(i,d.matrix)});rain.instanceMatrix.needsUpdate=true;
+st.camH+=(st.h-st.camH)*(st.running?1-Math.pow(.9,st.dt||1):1);const sx=Math.sin(st.camH),sz=Math.cos(st.camH);const camDist=9.2+speed*3,camHgt=4.1+speed*1.4;let D=camDist,x,z;do{x=st.px+sx*D;z=st.pz+sz*D;D--}while(D>3&&distRuas(mundo,x,z)>11);
+sun.position.set(st.px-6,12,st.pz+7);sun.target.position.set(st.px,0,st.pz);if(st.canvas.width!==840){st.canvas.width=840;st.canvas.height=1320;st.ctx.setTransform(1.5,0,0,1.5,0,0);st.ctx.imageSmoothingQuality='high'}cam.position.set(x,camHgt,z);cam.lookAt(st.px-sx*(8+speed*4),.7+bounce,st.pz-sz*(8+speed*4));R.render(S,cam);
+const c=st.ctx;c.drawImage(R.domElement,0,0,R.domElement.width,R.domElement.height,0,0,560,880);const b=low.getContext('2d');b.filter='brightness(.72) contrast(2.4) blur(2.5px)';b.drawImage(R.domElement,0,0,R.domElement.width,R.domElement.height,0,0,140,220);
+c.save();c.globalCompositeOperation='lighter';c.globalAlpha=mapa==='praia'?.05:.34;c.drawImage(low,0,0,560,880);c.globalCompositeOperation='soft-light';c.globalAlpha=.5;const g=c.createLinearGradient(0,0,0,880);g.addColorStop(0,'#14306a');g.addColorStop(1,'#b0602e');c.globalAlpha=mapa==='praia'?.08:.3;c.fillStyle=g;c.fillRect(0,0,560,880);c.restore();const vg=c.createRadialGradient(280,450,260,280,450,620);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=vg;c.fillRect(0,0,560,880);
+if(typeof neon==='function')neon(c,280,82,62);minimapa(c,st);c.textAlign='left';c.fillStyle='#fff';c.font='900 44px system-ui';c.fillText((st.running?Math.round(st.v*250):0)+' km/h',18,860);c.font='bold 20px system-ui';c.fillText(Math.floor(st.distance||0)+' m   🪙 '+(st.got||0),18,34);
+if(st.running){const pct=Math.min(1,st.v/.72);c.fillStyle='#ffffff22';c.fillRect(18,820,120,6);c.fillStyle=pct>.8?'#ff5f7a':pct>.5?'#ffd23f':'#77e0ad';c.fillRect(18,820,120*pct,6)}
+}catch(e){console.error('v12 draw',e);document.getElementById(st.type+'Message').textContent='Erro 3D: '+e.message;_drawDrive(st)}};
+
+function improvedLoop(st,now){if(!st.running)return;const again=()=>st.raf=requestAnimationFrame(t=>improvedLoop(st,t));if(!st.canvas.offsetParent){st.last=0;if(window.MRZAudio)window.MRZAudio.stop();return again()}const rect=st.canvas.getBoundingClientRect();if(rect.bottom<0||rect.top>window.innerHeight){if(window.MRZAudio)window.MRZAudio.stop()} 
+const dt=st.last?Math.min(3.2,(now-st.last)/16.7):1,k=st.keys||{},turn=(k.left?1:0)-(k.right?1:0),sq=PI/2;st.last=now;st.dt=dt;if(window.MRZAudio){window.MRZAudio.setProfile(st.type,(eqSkin(st.type)||{}).name||st.vehicle||'');window.MRZAudio.update(st);if(k.left||k.right)window.MRZAudio.skid&&window.MRZAudio.skid()}
+const game=st.type==='moto'?window.MRZMotoGame:window.MRZCarGame;if(game&&game.update)game.update(st,dt,k,phys);else{const target=k.brake?phys.brake:k.gas?phys.accel:phys.coast,rate=k.brake?phys.brakeRate:phys.accelRate;st.v+=(target-st.v)*rate*dt;if(turn)st.h+=turn*phys.turnBase*(.5+st.v*1.5)*dt;else st.h+=(Math.round(st.h/sq)*sq-st.h)*phys.snapBack*dt}
+const nx=st.px-Math.sin(st.h)*st.v*dt,nz=st.pz-Math.cos(st.h)*st.v*dt;if(ok(nx,nz)){st.px=nx;st.pz=nz;st.distance+=st.v*dt}else{if(ok(nx,st.pz))st.px=nx;else if(ok(st.px,nz))st.pz=nz;st.v*=Math.pow(.965,dt)}
+let hit=false;const bike=st.type==='moto';for(const t of st.tr){andar(t,dt);const fx=-Math.sin(t.h),fz=-Math.cos(t.h),x=st.px-t.x,z=st.pz-t.z;if(Math.abs(x*fx+z*fz)<(bike?3:4.1)&&Math.abs(z*fx-x*fz)<(bike?1.3:1.9))hit=true}
+for(const q of st.cn){const far=Math.hypot(st.px-q.x,st.pz-q.z);if(far<2.8){st.got++;save.coins++;persist();spawn(q,st.px,st.pz)}}
+quebraMola(st,dt);drawDrive(st);$(st.type+'Score').textContent=Math.floor(st.distance)+' m';
+if(hit){const key='mrz_'+st.type+'_Best',m=Math.floor(st.distance);if(m>Number(localStorage.getItem(key)||0)){localStorage.setItem(key,m);$(st.type+'Best').textContent=m+' m'}$(st.type+'Message').textContent='Colisão! Peças espalhadas. Toque em Começar para reiniciar.';if(window.MRZAudio){window.MRZAudio.hit();window.MRZAudio.stop()}for(let i=0;i<6;i++)emitSmoke(st.px,st.pz,st.h,1);crashFX(st);return}again()}
+
+function start3D(type){const st=driveState[type];if(!st)return;cancelAnimationFrame(st.raf);if(window.MRZCrash)window.MRZCrash.reset();if(me)me.visible=true;smokePool.forEach(p=>{p.life=0;p.g.visible=false});reset(st);Object.assign(st,{running:true,distance:0,got:0,last:0,keys:{}});if(window.MRZAudio)window.MRZAudio.start(type);$(type+'Message').textContent='Segure os controles para dirigir!';st.canvas.scrollIntoView({behavior:'smooth',block:'start'});st.raf=requestAnimationFrame(t=>improvedLoop(st,t))};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){window.MRZ3DDrive&&window.MRZ3DDrive.pause()} });
+window.MRZ3DDrive={start:start3D,state(type){return driveState[type]},resume(type){const st=driveState[type];if(st&&!document.hidden){st.running=true;st.last=0;st.raf=requestAnimationFrame(t=>improvedLoop(st,t))}},pause(){['car','moto'].forEach(type=>{const st=driveState[type];if(st){st.running=false;cancelAnimationFrame(st.raf);st.last=0}});if(window.MRZAudio)window.MRZAudio.stop()},reset(type){const st=driveState[type];if(!st)return;cancelAnimationFrame(st.raf);if(me)me.visible=true;smokePool.forEach(p=>{p.life=0;p.g.visible=false});if(window.MRZCrash)window.MRZCrash.reset&&window.MRZCrash.reset();reset(st);Object.assign(st,{running:false,distance:0,got:0,last:0,keys:{}});drawDrive(st)},scene:S,renderer:R,camera:cam};
+window.startDrive=function(type){if(type==='car'&&window.MRZCarGame)return window.MRZCarGame.start();if(type==='moto'&&window.MRZMotoGame)return window.MRZMotoGame.start();return start3D(type)};
+function renderDriveVehicleChoices(type){const host=document.getElementById(type+'VehicleChoices');if(!host||!window.SHOP)return;const c=SHOP[type],owned=save[c.own]||[],items=c.list().filter(v=>owned.includes(v.id));host.innerHTML=items.map(v=>`<button class="btn secondary" type="button" data-vehicle-id="${v.id}">${v.name}${save[c.eq]===v.id?' ✓':''}</button>`).join('');host.querySelectorAll('[data-vehicle-id]').forEach(b=>b.addEventListener('click',()=>{if(window.pick)window.pick(type,b.dataset.vehicleId);renderDriveVehicleChoices(type)}))}
+renderDriveVehicleChoices('car');renderDriveVehicleChoices('moto');
+
+// expose build for live garage
+window.build=build;window._mrzS=S;window.MRZVehicleCategory=vehicleCategory;window._mrzR=R;window._mrzT=T;if(window.MRZInput)window.MRZInput.install(driveState);
+
+})();
+updateUI();
+
+
+</script>
+<script>// MRZ — concessionária 3D, equipar confiável e texturas
+window.SHOP=SHOP;try{Object.defineProperty(window,'save',{get:()=>save,configurable:true})}catch(e){}
+(()=>{if(!window.THREE||!window.build)return;const T=THREE,PI=Math.PI,el=id=>document.getElementById(id);
+const tex=(w,h,f,r=1)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(r,r);return t};
+const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o},box=(w,h,d)=>new T.BoxGeometry(w,h,d),glow=c=>new T.MeshBasicMaterial({color:c,toneMapped:false});
+const ruido=(c,s,n)=>{for(let i=0;i<n;i++){c.fillStyle=Math.random()<.5?'#ffffff16':'#00000022';c.fillRect(Math.random()*s,Math.random()*s,2,2)}};
+let R,S,cam,env,host,car,ref,rodas=[],expo=[],tipo='',chave='',anda=true,a=-2.4,th=.7,dist=8.6,tx=0,tz=0,antes=0,raf=0,dedo=null,falhou=false;
+const bt=document.createElement('button');bt.className='btn';bt.textContent='⏸ Parar';bt.style.cssText='position:absolute;right:10px;bottom:10px;z-index:3';bt.onclick=()=>{anda=!anda;bt.textContent=anda?'⏸ Parar':'▶ Andar'};
+function iniciar(){if(R)return true;try{R=new T.WebGLRenderer({antialias:true})}catch(e){return false}
+R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+const d=R.domElement;d.style.cssText='width:100%;height:100%;display:block;border-radius:16px;touch-action:none';
+d.onpointerdown=e=>{dedo=e.clientX;d.setPointerCapture(e.pointerId)};d.onpointermove=e=>{if(dedo!==null){th-=(e.clientX-dedo)*.01;dedo=e.clientX}};d.onpointerup=d.onpointercancel=()=>dedo=null;
+S=new T.Scene();S.background=new T.Color('#1a1626');S.fog=new T.Fog('#1a1626',22,44);cam=new T.PerspectiveCamera(48,1.2,.1,100);
+const es=new T.Scene();es.background=new T.Color('#302b40');for(let i=-2;i<=2;i++){add(es,box(1.4,.2,16),glow('#ffffff'),i*4,8,0);add(es,box(.2,5,1.5),glow(i%2?'#c9b6ff':'#ffffff'),i%2?-10:10,2,i*4)}
+env=new T.PMREMGenerator(R).fromScene(es,.03).texture;
+S.add(new T.HemisphereLight('#ffffff','#2a2038',.95));[[-6,9,5,1.1,'#fff2e0'],[7,6,-4,.8,'#b9a2ff']].forEach(([x,y,z,i,c])=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);S.add(l)});
+// porcelanato polido
+const piso=tex(512,512,c=>{c.fillStyle='#d8d5df';c.fillRect(0,0,512,512);ruido(c,512,5000);c.strokeStyle='#8d879c55';for(let i=0;i<18;i++){c.lineWidth=Math.random()*2+.3;const x=Math.random()*512,y=Math.random()*512;c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x+90,y+10,x+50,y+110,x+170,y+150);c.stroke()}c.strokeStyle='#6d687c';c.lineWidth=4;for(const v of[0,256,512]){c.beginPath();c.moveTo(v,0);c.lineTo(v,512);c.moveTo(0,v);c.lineTo(512,v);c.stroke()}},10);
+add(S,new T.PlaneGeometry(36,36),new T.MeshStandardMaterial({map:piso,color:'#8d8799',roughness:.1,metalness:.3,transparent:true,opacity:.82,envMap:env})).rotation.x=-PI/2;
+const parede=new T.MeshStandardMaterial({color:'#241f33',roughness:.7});add(S,box(30,8,.4),parede,0,4,-13);[-15,15].forEach(x=>add(S,box(.4,8,30),parede,x,4,0));
+for(let x=-13.5;x<=13.5;x+=4.5)add(S,box(.12,6.4,.05),glow('#a855f7'),x,3.3,-12.75);
+[-8,0,8].forEach(x=>[-6,2].forEach(z=>add(S,box(4,.08,1),glow('#f4f1ff'),x,7.4,z)));
+const placa=tex(1024,300,c=>{c.fillStyle='#0d0918';c.fillRect(0,0,1024,300);c.textAlign='center';c.shadowColor='#a855f7';c.shadowBlur=36;c.fillStyle='#fff';c.font='900 180px system-ui';c.fillText('mrz.',512,180);c.font='700 52px system-ui';c.fillText('C O N C E S S I O N Á R I A',512,262)});
+add(S,new T.PlaneGeometry(9,2.64),new T.MeshBasicMaterial({map:placa,toneMapped:false}),0,4.6,-12.7);
+add(S,new T.TorusGeometry(4.6,.035,8,96),glow('#8b5cf6'),0,.02,0).rotation.x=PI/2;return true}
+function montar(t,s){const o=window.build(t,s);o.traverse(n=>{const m=n.material;if(n.isMesh&&m&&m.isMeshStandardMaterial){n.material=m.clone();n.material.envMap=env;n.material.envMapIntensity=1.5}});return o}
+function ajustar(){const w=host.clientWidth||340,h=host.clientHeight||330;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function girar(t){raf=requestAnimationFrame(girar);if(!car||!host.offsetParent){antes=t;return}const dt=Math.min(.05,(t-antes)/1000)||0;antes=t;const v=anda?2.6:0,r=4.6;a+=v/r*dt;const x=Math.cos(a)*r,z=Math.sin(a)*r;
+[car,ref].forEach(o=>{o.position.set(x,0,z);o.rotation.y=PI-a});rodas.forEach(w=>w.rotation.x-=v*dt/.45);if(dedo===null)th+=dt*.1;tx+=(x-tx)*.08;tz+=(z-tz)*.08;cam.position.set(tx+Math.sin(th)*dist,2.5,tz+Math.cos(th)*dist);cam.lookAt(tx,.7,tz);R.render(S,cam)}
+window.showGarageLive=function(t,s){host=el('garagePreview');if(!host||!s||!iniciar())return false;try{host.style.cssText+=';height:340px;position:relative;overflow:hidden';host.innerHTML='';host.appendChild(R.domElement);host.appendChild(bt);ajustar();
+if(chave!==t+s.id){const novo=montar(t,s);if(car)S.remove(car,ref);car=novo;ref=car.clone(true);ref.scale.y=-1;S.add(car,ref);rodas=[];[car,ref].forEach(o=>o.traverse(n=>{if(n.userData.wheel)rodas.push(n)}));chave=t+s.id;dist=t==='moto'?6.4:8.8}
+if(tipo!==t){tipo=t;expo.forEach(o=>S.remove(o));const l=SHOP[t].list();expo=[[-8.5,-7,2.5,7],[8.5,-7,-2.5,23]].map(([x,z,ry,i])=>{const o=montar(t,l[i%l.length]);o.position.set(x,0,z);o.rotation.y=ry;S.add(o);return o})}
+if(!raf)raf=requestAnimationFrame(girar);return true}catch(e){console.error(e);falhou=true;host.textContent='Erro na garagem 3D: '+e.message;return false}};
+const ver=()=>{const h=el('garagePreview');if(falhou||!h||!h.offsetParent||(R&&h.contains(R.domElement)))return;const t=el('garageCarTab').classList.contains('on')?'car':'moto';showGarageLive(t,SHOP[t].list().find(x=>x.name===el('garageName').textContent)||eqSkin(t))};
+new MutationObserver(()=>setTimeout(ver,0)).observe(el('garagePreview'),{childList:true});
+for(const n of['openGame','showPage']){const f=window[n];if(f)window[n]=function(...x){f.apply(this,x);setTimeout(ver,80)}}
+// asfalto com grão nas pistas e nome do veículo equipado no jogo
+const asfalto=tex(256,256,c=>{c.fillStyle='#cfcfd4';c.fillRect(0,0,256,256);ruido(c,256,7000);c.strokeStyle='#0003';for(let i=0;i<7;i++){c.beginPath();let x=Math.random()*256,y=Math.random()*256;c.moveTo(x,y);for(let j=0;j<5;j++)c.lineTo(x+=Math.random()*30-15,y+=Math.random()*22);c.stroke()}});
+let mapaVisto=null;const d0=drawDrive;drawDrive=function(st){const S2=window._mrzS;if(S2&&mapaVisto!==st.mapa){mapaVisto=st.mapa;S2.traverse(o=>{const p=o.geometry&&o.geometry.parameters,m=o.material;if(o.isMesh&&p&&m&&m.isMeshStandardMaterial&&o.geometry.type==='PlaneGeometry'&&p.width>100){const k=asfalto.clone();k.needsUpdate=true;k.repeat.set(p.width/10,p.height/10);m.map=m.roughnessMap=k;m.needsUpdate=true}})}
+d0(st);const c=st.ctx,w=c.canvas.width,h=c.canvas.height,g=c.createRadialGradient(w/2,h/2,h*.3,w/2,h/2,h*.75);g.addColorStop(0,'#0000');g.addColorStop(1,'#0009');c.save();c.fillStyle=g;c.fillRect(0,0,w,h);const nome='✓ '+eqSkin(st.type).name;c.font='bold 22px system-ui';c.textAlign='left';const lg=c.measureText(nome).width+24;c.fillStyle='#000b';c.fillRect(12,110,lg,34);c.fillStyle='#fff';c.fillText(nome,24,134);c.restore()}})();
+</script>
+<script>
+(()=>{
+ const status=document.getElementById('mrzRuntimeStatus');
+ if(!window.THREE){status.textContent='Motor 3D indisponível: Three.js não carregou. Flyght, loja e roleta continuam disponíveis; carro, moto e garagem 3D precisam de internet.';status.style.display='block';document.querySelectorAll('#carCanvas,#motoCanvas').forEach(c=>c.style.display='none');document.querySelectorAll('.drive-controls').forEach(c=>c.style.display='none');}
+ const mute=document.getElementById('mrzMute');
+ const syncMute=()=>{const m=!!(window.MRZAudio&&window.MRZAudio.muted);mute.textContent=m?'🔇':'🔊';document.querySelectorAll('[data-audio-toggle]').forEach(b=>b.textContent=m?'🔇 Som':'🔊 Som')};
+ mute.onclick=()=>{if(window.MRZAudio)window.MRZAudio.toggle();syncMute()};
+ document.querySelectorAll('[data-audio-toggle]').forEach(b=>b.onclick=()=>{if(window.MRZAudio)window.MRZAudio.toggle();syncMute()});syncMute();
+})();
+</script>
+<style>
+.drive-controls{grid-template-columns:1fr 1fr 1fr 1.25fr!important}
+.drive-controls button{min-height:84px;font-size:15px!important}
+.drive-controls [data-drive=left]{order:1;font-size:34px!important}
+.drive-controls [data-drive=right]{order:2;font-size:34px!important;margin-right:10px}
+.drive-controls [data-drive=brake]{order:3;background:#7a1f35!important}
+.drive-controls [data-drive=gas]{order:4;background:#137a55!important}
+.drive-controls button:active{filter:brightness(1.6)}
+#mrzExit{display:none}
+body.mrz-play{overflow:hidden}
+body.mrz-play .page,body.mrz-play .panel,body.mrz-play .game-area,body.mrz-play .wrap{transform:none!important;filter:none!important;backdrop-filter:none!important;animation:none!important}
+body.mrz-play .canvas-wrap.playing{position:fixed;inset:0;z-index:2147483647;margin:0;border:0;border-radius:0;background:#05040a;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body.mrz-play .playing canvas{order:2;flex:1;min-height:0;width:100%!important;max-width:100%!important;height:100%!important;max-height:none!important;object-fit:contain;border-radius:0}
+body.mrz-play .playing .game-controls{order:1;margin:0;padding:6px 52px 6px 6px;justify-content:center}
+body.mrz-play .playing .drive-controls{order:3;margin:0;padding:8px}
+body.mrz-play .playing #mrzExit{display:block;position:absolute;right:8px;top:calc(env(safe-area-inset-top,0px) + 6px);width:40px;height:40px;border-radius:10px;background:#332348;color:#fff}
+body.mrz-play #mrzMute{display:none}
+</style>
+<script>
+// Modo tela cheia ao dirigir.
+(()=>{const start=window.startDrive;if(!start||!window.THREE)return;
+const sair=()=>{document.body.classList.remove('mrz-play');document.querySelectorAll('.playing').forEach(e=>e.classList.remove('playing'));if(window.MRZ3DDrive)window.MRZ3DDrive.pause()};
+window.startDrive=type=>{const wrap=document.getElementById(type+'Canvas').parentElement;let x=wrap.querySelector('#mrzExit');if(!x){document.getElementById('mrzExit')?.remove();x=document.createElement('button');x.id='mrzExit';x.textContent='✕';x.setAttribute('aria-label','Sair da tela cheia');x.onclick=sair;wrap.appendChild(x)}wrap.classList.add('playing');document.body.classList.add('mrz-play');start(type)};
+})();
+</script>
+<style>.drive-controls [data-drive=wheelie]{order:0;grid-column:1/-1;min-height:56px;background:#b45309!important}.mrz-mapa{margin:0 4px}</style>
+<script>
+// Escolha de mapa e botão de empinar.
+(()=>{if(!window.MRZMapa)return;const nomes={neon:'🌃 Neon City',praia:'🏖️ Praia do Sol',serra:'⛰️ Serra mrz'},todos=[];
+const marcar=()=>todos.forEach(b=>b.classList.toggle('on',b.dataset.m===window.MRZMapa.atual));
+document.querySelectorAll('#driveCarArea .canvas-wrap,#driveMotoArea .canvas-wrap').forEach(w=>{const linha=document.createElement('div');linha.className='mapas';for(const k in nomes){const b=document.createElement('button');b.type='button';b.dataset.m=k;b.textContent=nomes[k];b.onclick=()=>{window.MRZMapa.trocar(k);marcar()};linha.appendChild(b);todos.push(b)}w.insertBefore(linha,w.querySelector('.game-controls'))});marcar();
+const pad=document.querySelector('#driveMotoArea .drive-controls');if(!pad)return;const e=document.createElement('button');e.type='button';e.dataset.drive='wheelie';e.textContent='🏍️ EMPINAR (segure)';pad.appendChild(e);
+const set=on=>holdDrive('moto','wheelie',on);e.addEventListener('pointerdown',v=>{v.preventDefault();e.setPointerCapture(v.pointerId);set(true)});['pointerup','pointercancel','lostpointercapture'].forEach(n=>e.addEventListener(n,()=>set(false)));e.addEventListener('contextmenu',v=>v.preventDefault());
+document.addEventListener('keydown',v=>{if(v.key==='Shift')set(true)});document.addEventListener('keyup',v=>{if(v.key==='Shift')set(false)});
+})();
+</script>
+<style>
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.top .nav{flex-wrap:nowrap!important}.coins{margin-left:auto}
+#mrzMute{background:#241d31;color:#fff;border:1px solid #44345e;border-radius:12px;width:40px;height:38px;flex:0 0 auto}
+.wrap{padding-top:14px}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:1000;display:grid;grid-template-columns:repeat(5,1fr);background:#0d0b12f5;border-top:1px solid #3b2d58;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+#tabbar button{background:none;color:#aaa2b8;font-size:12px;font-weight:700;display:grid;gap:2px;padding:6px 0;border-radius:12px}
+#tabbar i{font-style:normal;font-size:21px}#tabbar button.active{background:#2a203a;color:#fff;box-shadow:inset 0 2px 0 #a855f7}
+#games>.section-head{display:none}
+#games>.tabs{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px;margin-bottom:12px}
+#games>.tabs button{padding:11px 2px;font-size:13px}#games>.tabs [data-g=garage]{display:none}
+body.mrz-garagem #games>.tabs{display:none!important}
+.g4{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px}
+.mapas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.mapas button{background:#1d1928;color:#cfc6e4;border:1px solid #3b2d58;border-radius:10px;padding:9px 2px;font-size:12px;font-weight:800}
+.mapas button.on{background:#7445d6;color:#fff;border-color:#a855f7}
+.playing .mapas{order:1;margin:0;padding:6px 52px 0 6px}
+body.mrz-play #tabbar{display:none}body.mrz-play{padding-bottom:0}
+</style>
+<script>
+// Menu inferior acompanha a tela aberta.
+(()=>{const marca=(g)=>{const gar=g==='garage';document.body.classList.toggle('mrz-garagem',gar);const pg=document.querySelector('.page.active')?.id;document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('active',gar?b.dataset.tab==='garage':b.dataset.page===pg))};
+const og=window.openGame,sp=window.showPage;window.showPage=id=>{sp(id);marca()};window.openGame=g=>{og(g);marca(g)};})();
+</script>
+<style>.h17{padding:22px 16px 8px}.h17-k{color:#b794f6;font-weight:800;letter-spacing:3px;font-size:12px;margin:0 0 12px}.h17 h1{font-size:31px;letter-spacing:-1px;margin:0;color:#fff;line-height:1.15}.h17-s{color:#aaa2b8;margin:10px 0 18px}.h17 hr{border:0;border-top:1px solid #ffffff33;margin:0 0 12px}.h17-banner{display:block;width:100%;height:auto}.h17 h2{margin:26px 0 14px;font-size:24px}
+.h17-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.h17 button,.h17-b a{background:#15111f;border:1px solid #3d3650;color:#fff;font-family:inherit;text-decoration:none;cursor:pointer}.h17-g button{text-align:left;padding:16px 12px;border-radius:14px;display:grid;gap:14px;align-content:start}.h17-g b{font-size:16px}.h17-g small{color:#aaa2b8;font-size:12px}
+.h17-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.h17-b button,.h17-b a{padding:12px 14px;border-radius:10px;font-size:14px;font-weight:600}
+.top .coins{font-weight:800;color:#f5d97a}#mrzMute{width:38px;height:38px;border-radius:10px;background:#241d33;border:1px solid #453a5e}
+#tabbar{background:#110e19!important;border-top:1px solid #3a2d58!important}#tabbar i{display:none!important}#tabbar button{background:transparent!important;border:0!important;border-top:2px solid transparent!important;border-radius:14px!important;color:#aaa2b8!important;font-size:13px!important;font-weight:700;padding:10px 2px!important;box-shadow:none!important}#tabbar button.active{background:#2a1f3d!important;border-top-color:#a855f7!important;color:#fff!important}</style></body></html>
